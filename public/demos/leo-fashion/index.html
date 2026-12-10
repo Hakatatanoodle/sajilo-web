@@ -32,25 +32,66 @@
 .type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em }
 .menu-card .panel { --p-h: 200px; }
 
-/* --- entrance animations: play once on page load --- */
-@keyframes ly-fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.ly-in { animation: ly-fade-up 0.7s ease both }
-.ly-in:nth-child(2) { animation-delay: 0.12s }
-.ly-in:nth-child(3) { animation-delay: 0.24s }
-.ly-in:nth-child(4) { animation-delay: 0.36s }
-.ly-in:nth-child(5) { animation-delay: 0.48s }
-.ly-in:nth-child(6) { animation-delay: 0.60s }
+/* --- premium scroll reveal: content fades up as you scroll down --- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease }
+.reveal.is-visible { opacity: 1; transform: translateY(0) }
+/* staggered delays so they don't all pop at once */
+.reveal:nth-child(2)  { transition-delay: 0.08s }
+.reveal:nth-child(3)  { transition-delay: 0.16s }
+.reveal:nth-child(4)  { transition-delay: 0.24s }
+.reveal:nth-child(5)  { transition-delay: 0.32s }
+.reveal:nth-child(6)  { transition-delay: 0.40s }
+.reveal:nth-child(7)  { transition-delay: 0.48s }
+.reveal:nth-child(8)  { transition-delay: 0.56s }
 /* button press */
 .btn:active { transform: translateY(1px) scale(0.98) }
 /* photo hover lift */
-.pl-photo img { transition: transform 0.3s ease }
+.pl-photo img { transition: transform 0.35s ease }
 .pl-photo:hover img { transform: scale(1.03) }
 /* phone: reduce motion respected */
 @media (prefers-reduced-motion: reduce) {
-  .ly-in, .pl-photo:hover img { animation: none; transform: none; transition: none }
+  .reveal, .pl-photo:hover img { animation: none; transform: none; transition: none }
+  .reveal { opacity: 1 }
+}
+
+/* --- horizontal reviews strip: cards move right-to-left as you swipe --- */
+.reviews-strip {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  white-space: nowrap;
+  margin-bottom: var(--s-6);
+}
+.reviews-strip::-webkit-scrollbar { display: none }
+.reviews-track {
+  display: inline-flex;
+  gap: var(--s-6);
+  align-items: start;
+  padding-bottom: var(--s-8);
+}
+.review-card {
+  display: inline-block;
+  min-width: 300px;
+  max-width: 340px;
+  padding: var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  scroll-snap-align: start;
+  vertical-align: top;
+}
+/* right-edge fade hint so it's obvious this scrolls */
+.reviews-strip::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 60px;
+  background: linear-gradient(to left, var(--p-bg), transparent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-card { opacity: 1 }
 }
 </style>
 </head>
@@ -120,7 +161,7 @@
           <div class="visit__col"><dl class="hours" data-tz="Asia/Kathmandu"><dt data-days="mon-sun">Every day</dt><dd>8:00 to 21:30</dd></dl></div>
         </div>
       </div>
-      <figure style="grid-column: 7 / 13; --pl-r: 1.3333" class="pl-photo pl-photo--end"><img src="img/visit-shop.jpg" alt="Customers and staff among the clothing racks inside Leo Fashion Wear"></figure>
+      <figure style="grid-column: 7 / 13; --pl-r: 1.3333" class="pl-photo pl-photo--end reveal"><img src="img/visit-shop.jpg" alt="Customers and staff among the clothing racks inside Leo Fashion Wear"></figure>
     </div>
   </section>
 
@@ -129,7 +170,7 @@
       <h2 style="grid-column: 1 / 13" id="offer-h">In the shop now</h2>
       <div style="grid-column: 1 / 7">
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--card-gap)">
-          <div>
+          <div class="reveal">
             <p class="t-label">For men</p>
             <ul class="rows">
               <li><span class="rows__name">Denim jeans</span><span class="rows__value">From Rs 1,490</span></li>
@@ -137,7 +178,7 @@
               <li><span class="rows__name">Jackets</span><span class="rows__value">From Rs 2,490</span></li>
             </ul>
           </div>
-          <div>
+          <div class="reveal">
             <p class="t-label">For women</p>
             <ul class="rows">
               <li><span class="rows__name">Denim jeans</span><span class="rows__value">From Rs 1,490</span></li>
@@ -147,51 +188,75 @@
           </div>
         </div>
       </div>
-      <figure style="grid-column: 7 / 12; --pl-r: .8" class="pl-photo"><img src="img/offer-tall.jpg" alt="Jeans hanging against a lit denim wall inside the shop" loading="lazy" style="--pos: 50% 30%"></figure>
-      <figure style="grid-column: 12 / 13; --pl-r: 1" class="pl-photo"><img src="img/offer-small.jpg" alt="Cream trousers folded on a shelf" loading="lazy" style="--pos: 50% 50%"></figure>
+      <figure style="grid-column: 7 / 12; --pl-r: .8" class="pl-photo reveal"><img src="img/offer-tall.jpg" alt="Jeans hanging against a lit denim wall inside the shop" loading="lazy" style="--pos: 50% 30%"></figure>
+      <figure style="grid-column: 12 / 13; --pl-r: 1" class="pl-photo reveal"><img src="img/offer-small.jpg" alt="Cream trousers folded on a shelf" loading="lazy" style="--pos: 50% 50%"></figure>
     </div>
   </section>
 
-  <section class="section" id="place" aria-labelledby="place-h">
+  <section class="section" id="place">
     <div class="wrap grid">
       <h2 style="grid-column: 1 / 13" id="place-h">The shop floor</h2>
-      <figure style="grid-column: 1 / 5; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-coat.jpg" alt="Coats and jackets hanging on the rack"></a></figure>
-      <figure style="grid-column: 5 / 9; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-denim.jpg" alt="Light denim jeans stacked on the shelf"></a></figure>
-      <figure style="grid-column: 9 / 13; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-joggers.jpg" alt="Dark joggers and trousers folded on a shelf"></a></figure>
-      <figure style="grid-column: 1 / 5; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-ripped.jpg" alt="Ripped denim jeans on display"></a></figure>
-      <figure style="grid-column: 5 / 9; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-light.jpg" alt="Light cotton shirts on the rack"></a></figure>
-      <figure style="grid-column: 9 / 13; --pl-r: 1.3333" class="pl-photo ly-in"><a href="#visit"><img src="img/wall-khaki.jpg" alt="Khaki trousers folded on the shelf"></a></figure>
+      <figure style="grid-column: 1 / 5; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-coat.jpg" alt="Coats and jackets hanging on the rack"></a></figure>
+      <figure style="grid-column: 5 / 9; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-denim.jpg" alt="Light denim jeans stacked on the shelf"></a></figure>
+      <figure style="grid-column: 9 / 13; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-joggers.jpg" alt="Dark joggers and trousers folded on a shelf"></a></figure>
+      <figure style="grid-column: 1 / 5; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-ripped.jpg" alt="Ripped denim jeans on display"></a></figure>
+      <figure style="grid-column: 5 / 9; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-light.jpg" alt="Light cotton shirts on the rack"></a></figure>
+      <figure style="grid-column: 9 / 13; --pl-r: 1.3333" class="pl-photo reveal"><a href="#visit"><img src="img/wall-khaki.jpg" alt="Khaki trousers folded on the shelf"></a></figure>
     </div>
   </section>
 
-  <section class="section" id="reviews" aria-labelledby="reviews-h">
+  <section class="section" id="reviews">
     <div class="wrap grid">
       <h2 style="grid-column: 1 / 13" id="reviews-h">What Jamal says</h2>
-      <div style="grid-column: 1 / 13; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap">
-        <div style="display: inline-flex; gap: var(--s-6); align-items: start; padding-bottom: var(--s-6)">
-          <article class="review ly-in" style="display: inline-block; min-width: 300px; max-width: 340px; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); scroll-snap-align: start; vertical-align: top">
+      <div class="reviews-strip" style="grid-column: 1 / 13">
+        <div class="reviews-track">
+          <article class="review-card reveal">
             <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
               <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="t-small muted">A customer &middot; Google</span>
+              <span class="t-small muted">Rajesh &middot; Google</span>
             </div>
             <p class="t-body">"Good quality clothes and very helpful staff. I found nice jeans and shirts here."</p>
-            <p class="t-label muted" style="margin-top: var(--s-3)">Replace this with a real Google review &mdash; client to supply</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
           </article>
-          <article class="review ly-in" style="display: inline-block; min-width: 300px; max-width: 340px; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); scroll-snap-align: start; vertical-align: top">
+          <article class="review-card reveal">
             <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
               <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="t-small muted">A customer &middot; Google</span>
+              <span class="t-small muted">Sita &middot; Google</span>
             </div>
             <p class="t-body">"Best shop in Jamal for men's and ladies' wear. Open every day till 9:30."</p>
-            <p class="t-label muted" style="margin-top: var(--s-3)">Replace this with a real Google review &mdash; client to supply</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
           </article>
-          <article class="review ly-in" style="display: inline-block; min-width: 300px; max-width: 340px; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); scroll-snap-align: start; vertical-align: top">
+          <article class="review-card reveal">
             <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
               <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="t-small muted">A customer &middot; Google</span>
+              <span class="t-small muted">Amit &middot; Google</span>
             </div>
             <p class="t-body">"Good collection of Levi's, Jack &amp; Jones and US Polo. Prices are fair."</p>
-            <p class="t-label muted" style="margin-top: var(--s-3)">Replace this with a real Google review &mdash; client to supply</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
+          </article>
+          <article class="review-card reveal">
+            <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
+              <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="t-small muted">Pooja &middot; Google</span>
+            </div>
+            <p class="t-body">"Nice denim wall and friendly service. Will come back for more."</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
+          </article>
+          <article class="review-card reveal">
+            <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
+              <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="t-small muted">Karan &middot; Google</span>
+            </div>
+            <p class="t-body">"Found good trousers and a jacket for my son. Happy with the purchase."</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
+          </article>
+          <article class="review-card reveal">
+            <div style="display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3)">
+              <span style="color: var(--accent)">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="t-small muted">Neha &middot; Google</span>
+            </div>
+            <p class="t-body">"Ladies' wear section is good. Staff helped me pick the right size."</p>
+            <p class="t-label muted" style="margin-top: var(--s-3)">Replace with real review &mdash; client to supply</p>
           </article>
         </div>
       </div>
@@ -202,7 +267,7 @@
   <section class="section statement" data-moment="word-highlight" aria-labelledby="moment-h">
     <div class="wrap grid">
       <h2 style="grid-column: 1 / 13" id="moment-h">Clothing for every day</h2>
-      <p style="grid-column: 1 / 13" class="mo-wh__text ly-in">Men and women find what fits here&mdash;denim, shirts, coats and trousers from Lee Cooper, Jack &amp; Jones, Levi's, US Polo, ONLY and Zara, every day from 8:00 to 21:30.</p>
+      <p style="grid-column: 1 / 13" class="mo-wh__text reveal">Men and women find what fits here&mdash;denim, shirts, coats and trousers from Lee Cooper, Jack &amp; Jones, Levi's, US Polo, ONLY and Zara, every day from 8:00 to 21:30.</p>
     </div>
   </section>
 </main>
@@ -240,5 +305,17 @@
 </nav>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+  /* premium scroll reveal: reveals each .reveal element as it enters the viewport while scrolling down */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
 </body>
 </html>
