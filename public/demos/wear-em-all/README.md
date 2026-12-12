@@ -59,7 +59,7 @@ Automated browser checks (Playwright, Chromium):
 | Check | Result |
 |---|---|
 | Viewports 320, 375, 390, 768, 1024, 1440, 1920 | No horizontal overflow, no console/page errors, no failed requests |
-| Images | 15/15 loaded at every viewport after normal scrolling |
+| Images | 16/16 loaded at every viewport after normal scrolling |
 | Reveals | 33/33 visible after a normal scroll-through |
 | Filters | All 08; T-shirts 04; Shorts 01; brand row filters to Shorts and updates the count |
 | WhatsApp | Every product link opens `wa.me/9779851079902` with a product-specific message |
