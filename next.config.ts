@@ -62,6 +62,22 @@ const demoCsp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      // The demo itself is a static site in public/demos/wear-em-all/.
+      // Next.js only serves its index.html when the filename is included, so
+      // expose the clean /demos/wear-em-all route without changing any other
+      // demo URLs. Asset paths inside the demo are root-absolute.
+      {
+        source: "/demos/wear-em-all",
+        destination: "/demos/wear-em-all/index.html",
+      },
+      {
+        source: "/demos/wear-em-all/",
+        destination: "/demos/wear-em-all/index.html",
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: baseHeaders },
