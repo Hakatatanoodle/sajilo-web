@@ -52,6 +52,7 @@ const demoCsp = [
   "img-src 'self' data: blob: https://images.unsplash.com",
   "connect-src 'self'",
   "worker-src 'self' blob:",
+  "frame-src 'self' https://www.openstreetmap.org",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -75,6 +76,14 @@ const nextConfig: NextConfig = {
       {
         source: "/demos/wear-em-all/",
         destination: "/demos/wear-em-all/index.html",
+      },
+      {
+        source: "/demos/vintage",
+        destination: "/demos/vintage/index.html",
+      },
+      {
+        source: "/demos/vintage/",
+        destination: "/demos/vintage/index.html",
       },
     ];
   },
