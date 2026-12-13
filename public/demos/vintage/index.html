@@ -27,7 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/demos/vintage/assets/img/hero-1400.webp" imagesrcset="/demos/vintage/assets/img/hero-900.webp 900w, /demos/vintage/assets/img/hero-1400.webp 1400w, /demos/vintage/assets/img/hero-2000.webp 2000w" imagesizes="100vw">
+  <link rel="preload" as="image" href="/demos/vintage/assets/img/hero-mobile-720.webp" imagesrcset="/demos/vintage/assets/img/hero-mobile-450.webp 450w, /demos/vintage/assets/img/hero-mobile-720.webp 720w, /demos/vintage/assets/img/hero-mobile-900.webp 900w" imagesizes="100vw" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="/demos/vintage/assets/img/hero-1400.webp" imagesrcset="/demos/vintage/assets/img/hero-900.webp 900w, /demos/vintage/assets/img/hero-1400.webp 1400w, /demos/vintage/assets/img/hero-2000.webp 2000w" imagesizes="100vw" media="(min-width: 701px)">
   <link rel="stylesheet" href="/demos/vintage/assets/site.css">
   <script>
     document.documentElement.classList.add('has-js');
@@ -149,13 +150,16 @@
     <!-- 01 — CINEMATIC ENTRY -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
-        <img
-          src="/demos/vintage/assets/img/hero-1400.webp"
-          srcset="/demos/vintage/assets/img/hero-900.webp 900w, /demos/vintage/assets/img/hero-1400.webp 1400w, /demos/vintage/assets/img/hero-2000.webp 2000w"
-          sizes="100vw"
-          width="2000" height="1125"
-          alt=""
-          fetchpriority="high" decoding="async">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/demos/vintage/assets/img/hero-mobile-450.webp 450w, /demos/vintage/assets/img/hero-mobile-720.webp 720w, /demos/vintage/assets/img/hero-mobile-900.webp 900w" sizes="100vw">
+          <img
+            src="/demos/vintage/assets/img/hero-1400.webp"
+            srcset="/demos/vintage/assets/img/hero-900.webp 900w, /demos/vintage/assets/img/hero-1400.webp 1400w, /demos/vintage/assets/img/hero-2000.webp 2000w"
+            sizes="100vw"
+            width="2000" height="1125"
+            alt=""
+            fetchpriority="high" decoding="async">
+        </picture>
       </div>
       <div class="hero-tint" aria-hidden="true"></div>
       <div class="hero-inner">
