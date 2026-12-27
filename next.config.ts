@@ -93,6 +93,14 @@ const nextConfig: NextConfig = {
         source: "/demos/senses-spa/",
         destination: "/demos/senses-spa/index.html",
       },
+      {
+        source: "/demos/good-choice-travels",
+        destination: "/demos/good-choice-travels/index.html",
+      },
+      {
+        source: "/demos/good-choice-travels/",
+        destination: "/demos/good-choice-travels/index.html",
+      },
     ];
   },
   async headers() {
