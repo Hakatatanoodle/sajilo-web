@@ -85,6 +85,14 @@ const nextConfig: NextConfig = {
         source: "/demos/vintage/",
         destination: "/demos/vintage/index.html",
       },
+      {
+        source: "/demos/senses-spa",
+        destination: "/demos/senses-spa/index.html",
+      },
+      {
+        source: "/demos/senses-spa/",
+        destination: "/demos/senses-spa/index.html",
+      },
     ];
   },
   async headers() {

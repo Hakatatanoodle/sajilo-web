@@ -41,6 +41,11 @@ const DEMOS = [
     label: "Sajilo Sweets House",
     from: join(parentDir, "sajilo_sweets_house_redesigned"),
   },
+  {
+    slug: "senses-spa",
+    label: "Senses Spa & Wellness — Pokhara",
+    from: join(parentDir, "senses-spa"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");
