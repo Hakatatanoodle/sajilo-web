@@ -11,6 +11,7 @@ Hotlinking from images.unsplash.com is fine. We keep a visible credit anyway.
 | `src/components/mockups/StoreMini.tsx`, `GymMini.tsx` | 5 of the photos above, reused | Covered by the footer line "Concept demo photography from Unsplash". |
 | `public/demos/sweet-house/imgs/` | 10 local jpgs | **NOT Unsplash links, source unknown. No credit.** `masala_tea.jpg` has EXIF copyright/artist = `PITAMAAS.COM`. Confirm the licence or replace. |
 | `public/showcase/*.webp` | screenshots of the demos | Contain the photos above, so inherit their status. |
+| `public/demos/good-choice-travels/assets/img/hero-janaki-mandir.webp` | Janaki Mandir daytime frontal (Wikimedia Commons, cropped & resized) | Credited in demo footer: Abhishek Dutta / Wikimedia Commons, CC BY-SA 3.0. Original: https://commons.wikimedia.org/wiki/File:Janki_Mandir.JPG |
 
 ## Hotlinked Unsplash IDs (CDN asset IDs, not page URLs)
 

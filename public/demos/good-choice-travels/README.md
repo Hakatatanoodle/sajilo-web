@@ -9,7 +9,7 @@ Free concept showcase site for **Good Choice Travels & Tours Pvt. Ltd. (Janakpur
 A responsive, static HTML/CSS/JS site showcasing Good Choice's services as a travel desk in Janakpur Dham, built from a verified design brief (`leadgen/research/good_choice_design.md`) and research doc (`good_choice_research.md`). The design uses a "marigold and peacock blue" palette (navy, cream, marigold, gingered detail) with Fraunces + Mukta typography, hero boarding-pass rotator, pinned yatra/reviews chapters, and client-side WhatsApp composer.
 
 **Implemented sections:**
-- Hero (Janaki Mandir night shot, rating, H1, boarding-pass ticket, 6-route rotator, scroll cue)
+- Hero (Janaki Mandir daytime frontal photo by Abhishek Dutta / Wikimedia Commons, CC BY-SA 3.0; rating, H1, boarding-pass ticket, 6-route rotator, scroll cue)
 - Intro (eyebrow, mithila strip, arch‑top image, stats, why travellers)
 - Departures ticker (A/B rows, drift on enter)
 - Services (icon‑fallback ticket‑stub cards with pre‑filled wa.me, native scroll snap rail + nav buttons)
@@ -28,7 +28,7 @@ good-choice-travels/
 ├── index.html          (57.8 KB)
 ├── assets/
 │   └── img/
-│       ├── hero-janaki-mandir.webp      (1600×1000, 132 KB)
+│       ├── hero-janaki-mandir.webp      (2400×1005, 334 KB; CC BY-SA 3.0, see DEMO_CONTENT_NOTES.md)
 │       ├── gallery-pilgrims.webp        (900×1110, 178 KB)
 │       ├── yatra-janaki-mandir.webp     (900×1200, 118 KB)
 │       ├── yatra-dhanush-sagar.webp     (900×1200, 120 KB)
