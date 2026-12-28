@@ -11,7 +11,7 @@ This document records facts used in the demo site, the provenance of Omitted/Sta
 
 | Filename (in `assets/img/`) | Source / License | Use | Notes |
 |------------------------------|------------------|-----|-------|
-| `hero-janaki-mandir.webp` | Encoded from Google URL `=s0` suffix (photo t4, crop top 33–95%) | Hero background (night yatra group at Janaki Mandir) | Upscaled 1600×1000, 132 KB |
+| `hero-janaki-mandir.webp` | Wikimedia Commons `File:Janki Mandir.JPG` by Abhishek Dutta, CC BY-SA 3.0 (alt-version crop of the same 2012 Canon EOS 650D original), via https://commons.wikimedia.org/wiki/File:Janki_Mandir.JPG | Hero background (daytime full-frontal Janaki Mandir) | Cropped & resized derivative, 2400×1005, 334 KB. Credit in site footer: "Hero photo: Abhishek Dutta / Wikimedia Commons (CC BY-SA 3.0), cropped & resized." |
 | `gallery-pilgrims.webp` | Encoded from Google URL `=s0` (t4) | Intro arch‑top photo | 900×1110, 178 KB |
 | `yatra-janaki-mandir.webp` | Encoded from Google URL `=s0` (t7) | Yatra chapter card (4) | 900×1200, 118 KB |
 | `yatra-dhanush-sagar.webp` | Encoded from Google URL `=s0` (t6) | Yatra chapter card (1) | 900×1200, 120 KB |
