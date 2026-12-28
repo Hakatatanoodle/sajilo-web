@@ -25,7 +25,9 @@
   --ease-p2:cubic-bezier(.16,1,.3,1);
   --ease-p3:cubic-bezier(.77,0,.175,1);
 
-  --fs-hero:clamp(2.55rem, 6.6vw, 6.1rem);
+  /* Height-aware: on short/wide windows the 4-line hero stack must stay
+     below the fixed header instead of sliding up over the brand block. */
+  --fs-hero:clamp(2.55rem, min(6.6vw, 11svh), 6.1rem);
   --fs-display:clamp(2.05rem, 4.8vw, 4.5rem);
   --fs-h2:clamp(1.85rem, 3.6vw, 3.35rem);
   --fs-card:clamp(1.35rem, 1.7vw, 1.7rem);
