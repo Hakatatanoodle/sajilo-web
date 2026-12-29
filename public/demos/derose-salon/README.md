@@ -94,7 +94,8 @@ Run against the local static preview (`leadgen/.venv/bin/python leadgen/research
   FAQ sibling close, mobile sticky bar, menu dialog (open, scroll lock, link scroll, Esc, focus restore),
   mobile lightbox swipe + close. Console and network clean on desktop and mobile (headless Chromium
   WebGL driver notices excluded).
-- `audit_overflow.py` — zero horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280, 1440 px.
+- `audit_overflow.py` — zero horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280, 1440 px on the
+  local preview, the Porfolio production server and the live URL.
 - `shots_review.py` — section screenshots reviewed at 1440, 768, 390 and spot-checked at 320/360.
 - Map: the OSM embed frame and pin/zoom/attribution load and respond; the vector tiles are painted on
   a WebGL canvas that only renders in this headless environment intermittently — verified painting
