@@ -51,6 +51,11 @@ const DEMOS = [
     label: "Good Choice Travels & Tours — Janakpur",
     from: join(parentDir, "good-choice-travels"),
   },
+  {
+    slug: "derose-salon",
+    label: "Dé RoseWood Salon — Biratnagar",
+    from: join(parentDir, "derose-salon"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");

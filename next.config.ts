@@ -101,6 +101,14 @@ const nextConfig: NextConfig = {
         source: "/demos/good-choice-travels/",
         destination: "/demos/good-choice-travels/index.html",
       },
+      {
+        source: "/demos/derose-salon",
+        destination: "/demos/derose-salon/index.html",
+      },
+      {
+        source: "/demos/derose-salon/",
+        destination: "/demos/derose-salon/index.html",
+      },
     ];
   },
   async headers() {
