@@ -66,19 +66,19 @@ Source codes: `gm_main` = listing photo, `gm_review` = guest review photo.
 
 | File | ID / source | Where it appears | Size (px) |
 |---|---|---|---|
-| `hero-front.webp` | 09 · gm_main_09 · listing | Arrive hero, daytime storefront with full signboard (also OG cover, preloaded) | 1200×1600 |
-| `interior.webp` | 04 · gm_main_04 · listing | Enter — the room (chairs, backlit oval mirrors, basin) | 975×1300 |
-| `svc-cut.webp` | 01 · gm_main_01 · listing | Enter mosaic — haircuts & fades (owner holding phone after a taper) | 750×1000 |
-| `svc-colour.webp` | 12 · gm_review_12 · guest photo by **Yabesh Sintan** | Enter mosaic — colour & highlights (blonde-haired stylist in a “THE ARM” tee between two caped clients) | 750×1000 |
-| `svc-wash.webp` | 11 · gm_review_11 · guest photo by **MOB AYUSH** | Enter mosaic — wash, clean-up & facials (hair wash at the basin) | 750×1000 |
+| `hero-front.webp` | 09 · gm_main_09 · listing | Hero, daytime storefront with full signboard (also OG cover, preloaded) | 1200×1600 |
+| `interior.webp` | 04 · gm_main_04 · listing | Intro, the room (chairs, backlit oval mirrors, basin) | 975×1300 |
+| `svc-cut.webp` | 01 · gm_main_01 · listing | Service card 01 — Haircuts & fades (owner holding phone after a taper) | 750×1000 |
+| `svc-colour.webp` | 12 · gm_review_12 · guest photo by **Yabesh Sintan** | Service card 02 — Colour & highlights (blonde-haired stylist in a “THE ARM” tee between two caped clients) | 750×1000 |
+| `svc-wash.webp` | 11 · gm_review_11 · guest photo by **MOB AYUSH** | Service card 03 — Wash, clean-up & facials (hair wash at the basin) | 750×1000 |
 | `menu-wall.webp` | 10 · gm_main_10 · listing | Wall menu section (framed price menu, oval mirror, product counter) | 828×1100 |
-| `g-fade.webp` | 06 · gm_main_06 · listing | Work 1 — “Curly top, skin fade” | 825×1100 |
-| `g-mirror.webp` | 07 · gm_main_07 · listing | Work 2 — “The mirror wall” (client selfie in sunglasses) | 825×1100 |
-| `g-towel.webp` | 08 · gm_main_08 · listing | Work 3 — “Red towel, fresh cut” | 825×1100 |
-| `g-cut.webp` | 03 · gm_main_03 · listing | Work 4 — “At the window” (masked stylist in black apron by the glass front) | 825×1100 |
-| `g-chairs.webp` | 02 · gm_main_02 · listing | Work 5 — “Under the lamp” (stylist in floral shirt cutting a client under a pendant light). Source is a narrow crop of a wider upload | 562×1000 |
-| `g-night.webp` | 05 · gm_main_05 · listing | Arrive hero — “After dark” toggle (sign and glass front at night) | 825×1100 |
-| `og-cover.jpg` | Built from `hero-front.webp` + brand type | Open Graph / Twitter card image | 1200×630 |
+| `g-fade.webp` | 06 · gm_main_06 · listing | Gallery 1 — “Curly top, skin fade” | 825×1100 |
+| `g-mirror.webp` | 07 · gm_main_07 · listing | Gallery 2 — “The mirror wall” (client selfie in sunglasses) | 825×1100 |
+| `g-towel.webp` | 08 · gm_main_08 · listing | Gallery 3 — “Red towel, fresh cut” | 825×1100 |
+| `g-cut.webp` | 03 · gm_main_03 · listing | Gallery 4 — “At the window” (masked stylist in black apron by the glass front) | 825×1100 |
+| `g-chairs.webp` | 02 · gm_main_02 · listing | Gallery 5 — “Under the lamp” (stylist in floral shirt cutting a client under a pendant light). Source is a narrow crop of a wider upload | 562×1000 |
+| `g-night.webp` | 05 · gm_main_05 · listing | Gallery 6 — “The shop after dark” (sign and glass front at night) | 825×1100 |
+| `og-cover.jpg` | Built from `hero-front.webp` + brand type (`build_og_cover.py`) | Open Graph / Twitter card image | 1200×630 |
 | `favicon.svg` | Drawn for this demo (red scissors mark) | Favicon | vector |
 
 Unused: source photo 13 (`gm_review_13`, guest photo by **Pranish Lama**) is a byte-identical
@@ -117,7 +117,7 @@ board inside and asks guests to message for today's prices.
 | 12 | Facial (Glow) | Shave, skin & head |
 | 13 | Head Massage | Shave, skin & head |
 
-The Enter section's booking index groups these rows plus what the reviews and photos confirm
+The service cards are groupings of these rows plus what the reviews and photos confirm
 (haircut/fade: chips “Haircut 17”, “Fade 2” and the cut photos; colour: rows 2–6 and review photo 12;
 wash/facials: review photo 11 and rows 8–13; beard shave: row 7 and the window decal “HAIR CUT &
 SHAVES”). No extra service (women's haircuts, keratin, nails, waxing, spa, packages) is claimed.
@@ -184,8 +184,8 @@ topics captured on 29 Dec 2026; the rating and counts are a snapshot and change 
   dials the phone; there is no backend, no stored data, no cookies, no analytics.
 - **Map**: OpenStreetMap embed (free, no key). On a very old browser without WebGL the map area may
   stay a blank placeholder, but the pin chip, “Get directions” and “Open in Google Maps” links work.
-- **Fonts**: Archivo Black + Archivo + IBM Plex Mono from Google Fonts (the only third-party request
-  besides the map iframe and, after leaving the site, WhatsApp / Google Maps links).
+- **Fonts**: Anton + Archivo from Google Fonts (the only third-party request besides the map iframe
+  and, after leaving the site, WhatsApp / Google Maps links).
 - **Language**: English only. **Currency**: none shown.
 - **No Safari/iOS device lab run**: tested in Chromium (desktop + mobile emulation). `<dialog>`
   `showModal()`, `details[name]` exclusive accordion and CSS `clamp()` need a current browser
@@ -196,24 +196,18 @@ topics captured on 29 Dec 2026; the rating and counts are a snapshot and change 
 
 ## 10. Testing notes (reproducible)
 
-Scripts live in `leadgen/research/arm/qa/`; their last recorded run was against the previous
-build, and their selectors/counts need updating for Direction A:
+Scripts live in `leadgen/research/arm/qa/`:
 
 - `test_interactions.py [base_url]` — link audit, noindex/heading/alt checks, 12-photo manifest check,
   JSON-LD, wall menu, hero first-screen checks, image loading, lightbox, review slider, FAQ, mobile
-  menu, mobile lightbox swipe, no-JS fallback, console and network capture. Previous run
-  (29 Dec 2026): all 64 checks pass on the local static preview, the Porfolio production server
-  (`next start`) and the live Vercel URL; console clean (desktop + mobile), no HTTP ≥ 400.
+  menu, mobile lightbox swipe, no-JS fallback, console and network capture. Last run (29 Dec 2026):
+  all 64 checks pass on the local static preview, the Porfolio production server (`next start`) and
+  the live Vercel URL; console clean (desktop + mobile), no HTTP ≥ 400.
 - `audit_overflow.py [base_url]` — checks `scrollWidth <= clientWidth` and lists any unclipped
-  element crossing the viewport at 320/360/390/414/768/1024/1280/1440. Previous run (29 Dec 2026):
-  clean everywhere on the local preview, the Porfolio production server and the live URL.
+  element crossing the viewport at 320/360/390/414/768/1024/1280/1440. Last run (29 Dec 2026): clean
+  everywhere on the local preview, the Porfolio production server and the live URL.
 - `shots_review.py <width> <height> [prefix] [selectors…]` — section screenshots for manual review
   (1440, 1024, 768, 390, 320 used).
-- Direction A redesign pass (29 Dec 2026, headless Chromium, local static preview): 27/27 checks —
-  zero horizontal overflow at 320/360/390/414/768/1024/1280/1440, hero Day/After dark toggle,
-  5-photo lightbox, review slider, FAQ exclusive open, mobile menu dialog, no-JS fallback; plus
-  static audits (18 WhatsApp links, 5 tel links, anchors/IDs, single h1, 12 photos once, JSON-LD,
-  13 menu rows, no prices/currency). External font/map requests were blocked in that sandbox.
 
 Notes: headless Chromium emits `GL Driver Message … GPU stall due to ReadPixels` warnings from
 WebGL init; they are filtered and are not page errors. The live response was confirmed to carry
