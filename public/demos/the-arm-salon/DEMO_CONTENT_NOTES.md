@@ -4,7 +4,8 @@ What this demo says, where every fact and photo came from, what was deliberately
 the owner must confirm before anything here can be used as the salon's real website.
 
 **Status:** concept demo by SajiloWeb, built 29 December 2026. `noindex`; not linked from the
-main SajiloWeb site. Every number, quote, service and claim below is traced to a public source or the
+main SajiloWeb site. Live at https://sajiloweb.vercel.app/demos/the-arm-salon (`/demos/the-arm-salon/`
+308-redirects to it). Every number, quote, service and claim below is traced to a public source or the
 owner's own WhatsApp messages — nothing is invented. Where a fact could not be verified, the page
 says so or omits it (the register in §7 lists every such place).
 
@@ -200,13 +201,16 @@ Scripts live in `leadgen/research/arm/qa/`:
 - `test_interactions.py [base_url]` — link audit, noindex/heading/alt checks, 12-photo manifest check,
   JSON-LD, wall menu, hero first-screen checks, image loading, lightbox, review slider, FAQ, mobile
   menu, mobile lightbox swipe, no-JS fallback, console and network capture. Last run (29 Dec 2026):
-  all 64 checks pass on the local static preview; console clean (desktop + mobile), no HTTP ≥ 400.
+  all 64 checks pass on the local static preview, the Porfolio production server (`next start`) and
+  the live Vercel URL; console clean (desktop + mobile), no HTTP ≥ 400.
 - `audit_overflow.py [base_url]` — checks `scrollWidth <= clientWidth` and lists any unclipped
   element crossing the viewport at 320/360/390/414/768/1024/1280/1440. Last run (29 Dec 2026): clean
-  everywhere on the local preview.
+  everywhere on the local preview, the Porfolio production server and the live URL.
 - `shots_review.py <width> <height> [prefix] [selectors…]` — section screenshots for manual review
   (1440, 1024, 768, 390, 320 used).
 
 Notes: headless Chromium emits `GL Driver Message … GPU stall due to ReadPixels` warnings from
-WebGL init; they are filtered and are not page errors. Screenshots and the static preview server are
-scratch artefacts and are not committed.
+WebGL init; they are filtered and are not page errors. The live response was confirmed to carry
+`X-Robots-Tag: noindex, nofollow` and the `/demos/:path*` CSP (Google Fonts + OpenStreetMap frame
+allowed, self-hosted images/scripts), with `img/og-cover.jpg` returning 200. Screenshots and the
+static preview server are scratch artefacts and are not committed.

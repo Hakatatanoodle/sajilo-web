@@ -5,7 +5,8 @@ Self-contained one-page concept site for **THE ARM SALON**, Shitalmahal Chowk, H
 Prepared by SajiloWeb as a free demo for the owner, **Pro. Aneesh Xettri**, after he asked for a demo
 on WhatsApp (28 Dec 2026) and the demo was promised “voli samma” (by 29 Dec 2026).
 
-**Live demo:** https://sajiloweb.vercel.app/demos/the-arm-salon/
+**Live demo:** https://sajiloweb.vercel.app/demos/the-arm-salon
+(the canonical URL; `/demos/the-arm-salon/` returns a 308 redirect to it, same as the other demos)
 **Source of truth:** this folder (`the-arm-salon/`). It is copied verbatim to `Porfolio/public/demos/the-arm-salon/`.
 It is a **concept demo, not the salon's official site** — `noindex, nofollow, noarchive`, credited
 “Website concept by SajiloWeb. Demonstration only.”, and not linked from the main SajiloWeb pages.
@@ -102,9 +103,11 @@ leadgen/.venv/bin/python leadgen/research/arm/build_og_cover.py
 
 ## QA snapshot (29 Dec 2026)
 
-Run against the local static preview (`leadgen/.venv/bin/python leadgen/research/arm/qa/...`):
+Run against the local static preview (`leadgen/.venv/bin/python leadgen/research/arm/qa/...`),
+the Porfolio production server (`next start`) and the live Vercel URL:
 
-- `test_interactions.py` — **64 checks pass** on the local static preview: 15 WhatsApp links (verified
+- `test_interactions.py` — **64 checks pass** on the local static preview, the Porfolio production
+  server and the live URL: 15 WhatsApp links (verified
   number + prefilled text, no raw `&amp;`), 6 `tel:` links, 5 external links `target="_blank"
   rel="noopener noreferrer"`, no link to the second number, every `#anchor` resolves, no duplicate IDs,
   noindex, single `h1`, alt text on all content images, 12 photos each used once and only from
@@ -117,14 +120,15 @@ Run against the local static preview (`leadgen/.venv/bin/python leadgen/research
   mobile lightbox swipe + close, no-JS hero title and first FAQ. Console and network clean on desktop
   and mobile (headless Chromium GL driver notices excluded).
 - `audit_overflow.py` — zero horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280, 1440 px on the
-  local preview.
+  local preview, the Porfolio production server and the live URL.
 - `shots_review.py` — section screenshots reviewed at 1440, 1024, 768, 390 and 320 px.
 - Map: the OSM embed frame, pin, zoom controls and attribution load; vector tiles render when the
   headless session paints them (the copy-paste “Open in Google Maps” link and “Get directions” button
   work regardless).
 - Served through the portfolio (`Porfolio`), the demo receives the `/demos/:path*` CSP
   (`frame-src 'self' https://www.openstreetmap.org`, Google Fonts allowed, self-hosted images/scripts)
-  and `X-Robots-Tag: noindex, nofollow`.
+  and `X-Robots-Tag: noindex, nofollow`; both verified on the live response, and the live URL
+  `/demos/the-arm-salon/` 308-redirects to the canonical `/demos/the-arm-salon`.
 
 ## Before this becomes the salon's live site
 
