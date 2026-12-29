@@ -1,0 +1,4 @@
+MIT License
+
+Three.js vendor copy: three.module.min.js + examples/jsm/environments/RoomEnvironment.js (three@0.164.1 from npm registry).
+See node_modules/three/LICENSE in the npm package; summarized: permissive MIT-style license, Copyright three.js authors.
