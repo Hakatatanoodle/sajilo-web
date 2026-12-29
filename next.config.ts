@@ -109,6 +109,14 @@ const nextConfig: NextConfig = {
         source: "/demos/derose-salon/",
         destination: "/demos/derose-salon/index.html",
       },
+      {
+        source: "/demos/the-arm-salon",
+        destination: "/demos/the-arm-salon/index.html",
+      },
+      {
+        source: "/demos/the-arm-salon/",
+        destination: "/demos/the-arm-salon/index.html",
+      },
     ];
   },
   async headers() {

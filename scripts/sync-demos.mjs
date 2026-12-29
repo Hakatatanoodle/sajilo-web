@@ -56,6 +56,11 @@ const DEMOS = [
     label: "Dé RoseWood Salon — Biratnagar",
     from: join(parentDir, "derose-salon"),
   },
+  {
+    slug: "the-arm-salon",
+    label: "THE ARM SALON — Hetauda",
+    from: join(parentDir, "the-arm-salon"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");

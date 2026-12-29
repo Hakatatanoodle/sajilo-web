@@ -31,6 +31,7 @@ which copies the current source demos from the parent directory.
 | `senses-spa/` | `../../senses-spa/` | `/demos/senses-spa/` (client demo, not linked from the main site) |
 | `good-choice-travels/` | `../../good-choice-travels/` | `/demos/good-choice-travels/` (outreach concept demo) |
 | `derose-salon/` | `../../derose-salon/` | `/demos/derose-salon/` (outreach concept demo, not linked from the main site) |
+| `the-arm-salon/` | `../../the-arm-salon/` | `/demos/the-arm-salon/` (outreach concept demo, not linked from the main site) |
 
 Adding a future demo = put its files in `public/demos/<slug>/`, add the
 source to `scripts/sync-demos.mjs`, and set `demoUrl` on the project in
