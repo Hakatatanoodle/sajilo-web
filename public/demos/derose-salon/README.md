@@ -3,7 +3,8 @@
 Self-contained one-page concept site for **Dé RoseWood Salon**, Munalpath (Trimurti Path), Biratnagar.
 Prepared by SajiloWeb as a free demo after the salon replied “Sure send us your demo” on WhatsApp.
 
-**Demo URL (planned):** `https://sajiloweb.vercel.app/demos/derose-salon/`
+**Live demo:** https://sajiloweb.vercel.app/demos/derose-salon
+(the canonical URL; `/demos/derose-salon/` returns a 308 redirect to it, same as the other demos)
 **Source of truth:** this folder (`derose-salon/`). It is copied verbatim to `Porfolio/public/demos/derose-salon/`.
 It is a **concept demo, not the salon's official site** — `noindex, nofollow`, credited
 “Website concept by SajiloWeb. Demonstration only.”, and not linked from the main SajiloWeb pages.
@@ -84,7 +85,8 @@ leadgen/.venv/bin/python leadgen/research/derose/build_og_cover.py
 
 Run against the local static preview (`leadgen/.venv/bin/python leadgen/research/derose/qa/...`):
 
-- `test_interactions.py` — 49 checks pass: 25 WhatsApp links (verified number + prefilled text, no raw
+- `test_interactions.py` — 49 checks pass on the local static preview, the Porfolio production server
+  (`next start`) and the live Vercel URL: 25 WhatsApp links (verified number + prefilled text, no raw
   `&amp;`), 8 `tel:` links, external links `target="_blank" rel="noopener noreferrer"`, no duplicate IDs,
   noindex + single `h1`, alt text on all content images, all images load, filters 5/7/5/5→22, gallery
   lightbox (open, ArrowRight, next, wrap, Esc, focus restore), poster viewer (1/2 → 2/2, backdrop close,

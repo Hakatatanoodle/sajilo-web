@@ -215,7 +215,8 @@ Scripts live in `leadgen/research/derose/qa/`:
 
 - `test_interactions.py [base_url]` — link audit, noindex/heading/alt checks, image loading, filters,
   gallery lightbox, poster viewer, review slider, FAQ, mobile menu, mobile lightbox swipe, console
-  and network capture. Last run: all checks pass, console clean (desktop + mobile), no HTTP ≥ 400.
+  and network capture. Last run (29 Dec 2026): all 49 checks pass on the local static preview, the
+  Porfolio production server and the live URL; console clean (desktop + mobile), no HTTP ≥ 400.
 - `audit_overflow.py [base_url]` — checks `scrollWidth <= clientWidth` and lists any unclipped
   element crossing the viewport at 320/360/390/414/768/1024/1280/1440. Last run: clean everywhere.
 - `shots_review.py <width> <height> [prefix] [selectors…]` — section screenshots for manual review.
