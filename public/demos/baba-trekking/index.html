@@ -57,6 +57,7 @@
   --ff-body:"Barlow","Helvetica Neue",Arial,system-ui,sans-serif;
   --ff-heavy:"Archivo Black","Arial Black",sans-serif;
   --wrap:1240px; --pad:clamp(18px,4.2vw,44px);
+  --rail-left:max(var(--pad), (100vw - var(--wrap)) / 2);
   --sec-y:clamp(68px,7.6vw,108px);
   --r:12px; --r-sm:8px; --r-btn:5px;
   --ease:cubic-bezier(.22,.7,.2,1);
@@ -149,6 +150,8 @@ section{position:relative}
 
 .site-header{position:sticky;top:0;z-index:60;background:var(--navy);color:var(--on-dark);border-bottom:1px solid var(--line-dark);transition:box-shadow .25s,background-color .25s}
 .site-header.is-scrolled{background:rgba(8,16,46,.94);backdrop-filter:blur(10px);box-shadow:0 16px 32px -22px rgba(0,0,0,.8)}
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;overflow:hidden;pointer-events:none}
+.scroll-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--yellow) 0%,#FFD15C 60%,#FFF0C2 100%);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .site-header__in{display:flex;align-items:center;gap:20px;min-height:72px}
 .brand{display:inline-flex;align-items:center;gap:11px;flex:none;min-height:44px}
 .brand__mark{width:36px;height:31px;flex:none}
@@ -245,12 +248,24 @@ section{position:relative}
 .vscene__door img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;filter:saturate(1.04) contrast(1.03)}
 .vscene__door::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,44,.62) 0%,rgba(8,14,44,0) 26%),linear-gradient(0deg,rgba(8,14,44,.34) 0%,rgba(8,14,44,0) 24%);pointer-events:none}
 
-/* ===== 5. Ticker ===== */
-.ticker{background:var(--yellow);color:var(--ink);overflow:hidden;border-top:1px solid rgba(12,21,53,.18);border-bottom:1px solid rgba(12,21,53,.18)}
-.ticker__track{display:flex;align-items:center;gap:0;width:max-content;min-width:200%;padding:13px 0;font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:clamp(1.05rem,.9rem + .5vw,1.35rem);letter-spacing:.09em;text-transform:uppercase;line-height:1}
-.ticker__track span{display:inline-flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding-right:clamp(18px,2.4vw,34px);white-space:nowrap}
-.ticker__track i{font-style:normal;color:var(--blue);font-size:.85em;transform:translateY(-1px)}
-.ticker__track span:nth-child(even){color:var(--blue)}
+/* ===== 5. Ticker (moving marquee with pause control) ===== */
+.ticker{position:relative;background:var(--yellow);color:var(--ink);overflow:hidden;border-top:1px solid rgba(12,21,53,.18);border-bottom:1px solid rgba(12,21,53,.18)}
+.ticker__track{display:flex;width:max-content;animation:tickerMove 42s linear infinite;will-change:transform}
+.ticker.is-paused .ticker__track{animation-play-state:paused}
+.ticker__group{display:flex;flex:none;align-items:center;padding:15px 0;font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:clamp(1.05rem,.9rem + .5vw,1.35rem);letter-spacing:.09em;text-transform:uppercase;line-height:1}
+.ticker__group span{display:inline-flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding-right:clamp(18px,2.4vw,34px);white-space:nowrap}
+.ticker__group i{font-style:normal;color:var(--blue);font-size:.85em;transform:translateY(-1px)}
+.ticker__group span:nth-child(even){color:var(--blue)}
+.ticker::after{content:"";position:absolute;z-index:1;right:0;top:0;bottom:0;width:96px;background:linear-gradient(90deg,rgba(246,185,46,0),var(--yellow) 48%);pointer-events:none}
+.ticker__toggle{position:absolute;z-index:2;right:max(10px,calc(var(--pad) - 8px));top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-btn);background:var(--ink);color:var(--yellow);box-shadow:0 8px 18px -10px rgba(12,21,53,.65);transition:background-color .2s,color .2s,transform .16s var(--ease)}
+.ticker__toggle:hover{background:var(--blue);color:#fff}
+.ticker__toggle:active{transform:translateY(-50%) scale(.95)}
+.ticker__toggle .ico{width:16px;height:16px}
+.ticker__toggle .ticker__ico-play{display:none}
+.ticker__toggle[aria-pressed="true"] .ticker__ico-pause{display:none}
+.ticker__toggle[aria-pressed="true"] .ticker__ico-play{display:block}
+html:not(.js) .ticker__toggle{display:none}
+@keyframes tickerMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ===== 6. Story (since 1999) ===== */
 .story{background:var(--paper);padding:var(--sec-y) 0}
@@ -269,27 +284,63 @@ section{position:relative}
 .stats > div:last-child{border-right:0;margin-right:0;padding-right:0}
 .stats dt{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .stats dd{font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:clamp(1.7rem,1.3rem + 1vw,2.3rem);line-height:1;color:var(--ink)}
-.stats dd span{color:var(--blue)}
+.stats dd > span:not(.stat-num){color:var(--blue)}
+.stats .stat-num{display:inline-block;font-variant-numeric:tabular-nums}
 .stats small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
 
 /* =========================================================
-   7. Services · 8. Bike rental · 9. Reviews · 10. Gallery
+   Rail controls (shared) · 7. Services rail · 8. Bike rental
+   9. Reviews · 10. Gallery filmstrip
    ========================================================= */
 
-/* ===== 7. Services (bento) ===== */
-.services{background:var(--paper-2);padding:var(--sec-y) 0;border-top:1px solid var(--line-2)}
-.svc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.svc-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 rgba(12,21,53,.03);transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .2s}
-.svc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card);border-color:rgba(12,21,53,.24)}
-.svc-card--a{grid-column:span 7}
-.svc-card--b{grid-column:span 5}
-.svc-card--c,.svc-card--d,.svc-card--e{grid-column:span 4}
-.svc-card__media{position:relative;overflow:hidden;aspect-ratio:16/9;background:#DDE4F3}
-.svc-card--a .svc-card__media{aspect-ratio:16/8.4}
-.svc-card__media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .55s var(--ease)}
-.svc-card--b .svc-card__media img{object-position:50% 42%}
+/* ===== Rail controls (shared by the services rail and gallery filmstrip) ===== */
+.rail-meta{display:flex;flex-direction:column;gap:10px;min-width:0}
+html:not(.js) .rail-meta{display:none} /* counters, arrows and bars are JS-only; native rails stay swipeable */
+.rail-meta__row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rail-meta__count{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:1.5rem;line-height:1;letter-spacing:.04em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rail-meta__count b{color:var(--ink);font-weight:800}
+.rail-meta__btns{display:inline-flex;gap:8px;flex:none}
+.rail-btn{display:inline-grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--line);border-radius:var(--r-btn);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .16s var(--ease),opacity .2s}
+.rail-btn .ico{width:19px;height:19px}
+.rail-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+.rail-btn:active:not(:disabled){transform:translateY(1px)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-bar{position:relative;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.rail-bar span{position:absolute;inset:0;background:var(--blue);border-radius:inherit;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.rail-meta__hint{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.15em;line-height:1.4;text-transform:uppercase;color:var(--muted)}
+.rail-meta__hint .ico{width:14px;height:14px;color:var(--blue)}
+.rail-hint--pin{display:none}
+html.svc-pinned .rail-hint--pin{display:inline}
+html.svc-pinned .svc-meta .rail-hint--rail{display:none}
+
+/* ===== 7. Services (native swipe rail by default; sticky horizontal rail on desktop) ===== */
+.services{position:relative;background:var(--paper-2);border-top:1px solid var(--line-2)}
+.svc-sticky{position:relative}
+.svc-layout{display:flex;flex-direction:column;min-height:0}
+.svc-intro{display:flex;flex-direction:column;min-width:0;padding:var(--sec-y) var(--rail-left) 0}
+.svc-intro .h2{margin-bottom:16px}
+.svc-intro__aside{max-width:46ch;color:var(--muted);font-size:1.02rem;line-height:1.65}
+.svc-intro__aside a{color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.svc-intro__aside a:hover{color:var(--ink)}
+.svc-meta{margin-top:24px}
+.svc-view{position:relative;min-width:0;margin-top:clamp(18px,2.6vw,28px);padding-bottom:var(--sec-y);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--rail-left);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.svc-view::-webkit-scrollbar{display:none}
+.svc-view.can-drag{cursor:grab}
+.svc-view.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.svc-view.is-dragging *{cursor:grabbing}
+.svc-track{position:relative;display:flex;align-items:stretch;gap:16px;width:max-content;padding:4px var(--rail-left) 12px}
+
+.svc-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-card);transform-origin:50% 100%;transition:transform .55s var(--ease),box-shadow .25s var(--ease),border-color .2s}
+.svc-card:hover{border-color:rgba(12,21,53,.24)}
+.svc-track .svc-card{flex:0 0 auto;width:min(82vw,380px);scroll-snap-align:start;scroll-snap-stop:always}
+/* Depth state for the rail (JS only): cards that aren't centred sit slightly back; without JS every card is a normal card */
+html.js .svc-track .svc-card{transform:translateY(10px) scale(.96);box-shadow:0 8px 24px -22px rgba(12,21,53,.35)}
+html.js .svc-track .svc-card.is-current{transform:none;box-shadow:var(--shadow-card)}
+html.js .svc-track .svc-card.is-current:hover{transform:translateY(-2px)}
+.svc-card__media{position:relative;flex:none;overflow:hidden;aspect-ratio:16/10;background:#DDE4F3}
+.svc-card__media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .55s var(--ease);-webkit-user-drag:none;user-select:none}
 .svc-card:hover .svc-card__media img{transform:scale(1.04)}
-.svc-card__body{display:flex;flex-direction:column;flex:1;padding:22px 24px 20px}
+.svc-card__body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:20px 22px 18px}
 .svc-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .svc-card__num{font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:1.1rem;letter-spacing:.09em;line-height:1;color:var(--blue)}
 .svc-card__ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--blue);flex:none}
@@ -298,7 +349,9 @@ section{position:relative}
 .svc-card__body > p{font-size:15.3px;line-height:1.58;color:var(--muted)}
 .svc-card__body > .svc-card__tags{margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.5;color:var(--blue)}
 .svc-card .tlink{margin-top:auto;padding-top:10px;align-self:flex-start}
-.svc-card--type .svc-card__body{min-height:250px}
+.svc-card__ghost{position:absolute;z-index:0;right:-12%;bottom:-10%;width:72%;max-width:320px;aspect-ratio:1;color:#fff;opacity:.1;pointer-events:none;transform:rotate(-8deg)}
+.svc-card__ghost svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.svc-card--type .svc-card__body{min-height:300px}
 .svc-card--type{background:radial-gradient(90% 100% at 100% 0%,rgba(72,102,236,.55) 0%,rgba(72,102,236,0) 62%),linear-gradient(160deg,#14225F 0%,#0B1338 100%);border-color:rgba(238,241,251,.16)}
 .svc-card--type:hover{border-color:rgba(246,185,46,.55)}
 .svc-card--type .svc-card__num{color:var(--yellow)}
@@ -315,6 +368,24 @@ section{position:relative}
 .svc-card--yellow .svc-card__ico{background:var(--ink);color:var(--yellow)}
 .svc-card--yellow .tlink{color:var(--ink)}
 .svc-card--yellow .tlink:hover{color:#000}
+.svc-card--yellow .svc-card__ghost{color:var(--ink);opacity:.1}
+
+/* Sticky horizontal scroll — desktop with motion allowed (html.svc-pinned is set by JS) */
+html.svc-pinned #services{scroll-margin-top:-92px}
+html.svc-pinned .svc-sticky{position:sticky;top:0;height:100svh;padding-top:72px}
+html.svc-pinned .svc-layout{display:grid;grid-template-columns:calc(var(--rail-left) + clamp(290px,25vw,392px)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0}
+html.svc-pinned .svc-intro{min-height:0;padding:clamp(14px,3.8vh,40px) clamp(22px,2.4vw,38px) clamp(14px,2.4vh,26px) var(--rail-left)}
+html.svc-pinned .svc-intro .h2{font-size:clamp(2.25rem,1.15rem + 2.6vw,3.85rem);margin-bottom:14px}
+html.svc-pinned .svc-intro__aside{font-size:clamp(.95rem,.9rem + .15vw,1.04rem);line-height:1.6;max-width:36ch}
+html.svc-pinned .svc-meta{margin-top:auto;padding:0}
+html.svc-pinned .svc-view{margin-top:0;padding-bottom:0;height:auto;min-height:0;overflow:hidden;overflow:clip;scroll-snap-type:none;cursor:default}
+html.svc-pinned .svc-view.is-dragging{cursor:default}
+html.svc-pinned .svc-view.is-dragging *{cursor:auto}
+html.svc-pinned .svc-track{height:100%;gap:clamp(16px,1.4vw,22px);padding:clamp(14px,3.6vh,38px) var(--rail-left) clamp(16px,3.6vh,36px) 0;will-change:transform}
+html.svc-pinned .svc-track .svc-card{width:clamp(310px,28vw,390px);height:100%;max-height:640px;align-self:center;scroll-snap-align:none}
+html.svc-pinned .svc-card__media{flex:1 1 auto;aspect-ratio:auto;min-height:120px}
+html.svc-pinned .svc-card__body{flex:0 0 auto;padding:20px 22px 18px}
+html.svc-pinned .svc-card--type .svc-card__body{flex:1;min-height:0;height:100%}
 
 /* ===== 8. Bike rental ===== */
 .bikes{background:var(--navy);color:var(--on-dark);padding:var(--sec-y) 0;overflow:hidden;isolation:isolate}
@@ -330,8 +401,8 @@ section{position:relative}
 .bikes__list p{font-size:14.6px;line-height:1.55;color:var(--on-dark-muted)}
 .bikes__actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .bikes__note{font-size:12.5px;line-height:1.55;color:#93A0C7;max-width:50ch}
-.bikes__media{position:relative;min-width:0}
-.bikes__media img{width:100%;aspect-ratio:1300/503;object-fit:cover;object-position:50% 58%;border-radius:var(--r);border:1px solid var(--line-dark);box-shadow:0 34px 70px -34px rgba(0,0,0,.8)}
+.bikes__media{position:relative;min-width:0;overflow:hidden;aspect-ratio:1300/503;border-radius:var(--r);border:1px solid var(--line-dark);box-shadow:0 34px 70px -34px rgba(0,0,0,.8);background:#0c1638}
+.bikes__media img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .bikes__tag{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;background:var(--yellow);color:var(--ink);border-radius:4px;font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:1.02rem;line-height:1;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 12px 26px -14px rgba(0,0,0,.65)}
 .bikes__tag .ico{width:15px;height:15px}
 
@@ -351,7 +422,8 @@ section{position:relative}
 .chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.15;color:var(--ink);white-space:nowrap}
 .chips b{font-weight:700;color:var(--blue);font-size:11.5px}
 .rev-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.rev-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;box-shadow:0 1px 0 rgba(12,21,53,.03);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.rev-item{display:flex;min-width:0}
+.rev-card{display:flex;flex-direction:column;flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;box-shadow:0 1px 0 rgba(12,21,53,.03);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
 .rev-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
 .rev-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .rev-card__mark{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:34px;line-height:.55;color:var(--yellow);flex:none}
@@ -362,30 +434,36 @@ section{position:relative}
 .rev-card__name{font-size:13.5px;font-weight:700;line-height:1.3;color:var(--ink)}
 .rev-card__meta{font-size:11.5px;line-height:1.35;color:var(--muted)}
 
-/* ===== 10. Gallery ===== */
+/* ===== 10. Gallery (horizontal filmstrip) ===== */
 .gallery{background:var(--paper-2);padding:var(--sec-y) 0;border-top:1px solid var(--line-2)}
-.g-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.g-grid li{min-width:0}
-.g-item{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:#DDE4F3;cursor:pointer}
-.g-item img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .55s var(--ease)}
-.g-feature .g-item img,.g-feature img{object-position:50% 38%}
+.g-view{--gh:clamp(310px,50vh,450px);position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:var(--rail-left);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.g-view::-webkit-scrollbar{display:none}
+.g-view.can-drag{cursor:grab}
+.g-view.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.g-view.is-dragging *{cursor:grabbing}
+.g-track{display:flex;align-items:stretch;gap:clamp(10px,1vw,16px);width:max-content;padding:6px var(--rail-left) 12px}
+.g-slide{position:relative;flex:none;height:var(--gh);min-width:0}
+.g-slide--wide{width:calc(var(--gh) * 4 / 3)}
+.g-slide:not(.g-slide--wide):not(.g-slide--cta){width:calc(var(--gh) * .75)}
+.g-slide--cta{width:clamp(280px,25vw,372px)}
+.g-item{position:relative;display:block;width:100%;height:100%;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:#DDE4F3;cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .55s var(--ease);-webkit-user-drag:none;user-select:none}
+.g-slide--wide .g-item img{object-position:50% 40%}
 .g-item:hover img{transform:scale(1.04)}
-.g-item__overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:14px;background:linear-gradient(0deg,rgba(5,10,32,.88) 0%,rgba(5,10,32,0) 58%);opacity:0;transition:opacity .25s var(--ease)}
+.g-item__overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:14px;background:linear-gradient(0deg,rgba(5,10,32,.88) 0%,rgba(5,10,32,0) 58%);opacity:0;transition:opacity .25s var(--ease);pointer-events:none}
 .g-item:hover .g-item__overlay,.g-item:focus-visible .g-item__overlay{opacity:1}
 .g-item__t{font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:1.16rem;line-height:1.02;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-align:left}
 .g-item__v{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1.2;text-transform:uppercase;color:var(--yellow)}
 .g-item__v .ico{width:13px;height:13px}
-.g-feature{grid-column:span 2}
-.g-feature .g-item{aspect-ratio:2/1}
-.g-feature .g-item img{object-position:50% 42%}
-.g-cta{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:24px;aspect-ratio:2/1;border-radius:var(--r-sm);border:1px solid rgba(238,241,251,.16);background:radial-gradient(100% 130% at 100% 0%,rgba(72,102,236,.55) 0%,rgba(72,102,236,0) 62%),linear-gradient(160deg,#14225F,#0B1338);color:#fff}
+.g-slide--cta .g-cta{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;padding:24px;border-radius:var(--r-sm);border:1px solid rgba(238,241,251,.16);background:radial-gradient(100% 130% at 100% 0%,rgba(72,102,236,.55) 0%,rgba(72,102,236,0) 62%),linear-gradient(160deg,#14225F,#0B1338);color:#fff;overflow:hidden}
 .g-cta__k{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;color:var(--yellow);margin-bottom:5px}
 .g-cta__t{font-family:var(--ff-display);font-weight:800;font-style:italic;font-size:clamp(1.75rem,1.35rem + 1.3vw,2.45rem);line-height:.94;letter-spacing:.01em;text-transform:uppercase;color:#fff}
-.g-cta .tlink{margin-top:0}
+.g-cta .btn{white-space:normal;text-align:left}
+.g-meta{padding-top:clamp(14px,2vw,22px)}
 
 /* =========================================================
    11. Visit · 12. FAQ · 13. Closing CTA · 14. Footer
-   15. Lightbox · 16. Mobile bar · 17. Motion & responsive
+   15. Lightbox · 16. Mobile bar · 17. Motion layer · 18. Responsive
    ========================================================= */
 
 /* ===== 11. Visit ===== */
@@ -486,19 +564,42 @@ section{position:relative}
 html.dialog-open{overflow:hidden}
 html.dialog-open .mobile-bar{display:none}
 
-/* ===== 17. Motion & entrance ===== */
+/* ===== 17. Motion layer: entrance, reveals, split text, parallax ===== */
 @keyframes menuIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes lbIn{from{opacity:0}to{opacity:1}}
-.js .hero__copy > *{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js body.is-loaded .hero__copy > *{opacity:1;transform:none}
+
+/* Hero entrance (runs once on load) */
+.js .hero__copy > *:not(.hero__title){opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js body.is-loaded .hero__copy > *:not(.hero__title){opacity:1;transform:none}
 .js body.is-loaded .hero__copy > *:nth-child(1){transition-delay:.04s}
-.js body.is-loaded .hero__copy > *:nth-child(2){transition-delay:.1s}
 .js body.is-loaded .hero__copy > *:nth-child(3){transition-delay:.16s}
-.js body.is-loaded .hero__copy > *:nth-child(4){transition-delay:.22s}
-.js body.is-loaded .hero__copy > *:nth-child(5){transition-delay:.28s}
-.js body.is-loaded .hero__copy > *:nth-child(6){transition-delay:.34s}
+.js body.is-loaded .hero__copy > *:nth-child(4){transition-delay:.24s}
+.js body.is-loaded .hero__copy > *:nth-child(5){transition-delay:.3s}
+.js body.is-loaded .hero__copy > *:nth-child(6){transition-delay:.36s}
+.js .hero__title{opacity:0;transition:opacity .4s linear}
+.js body.is-loaded .hero__title{opacity:1;transition:opacity .45s linear .06s}
 .js .hero__scene{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .9s var(--ease) .16s,transform .9s var(--ease) .16s}
 .js body.is-loaded .hero__scene{opacity:1;transform:none}
+
+/* Split headings: each word rises out of its own mask (spans are built by JS) */
+.sw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.14em .07em .12em;margin:-.14em -.07em -.12em}
+.sw__i{display:inline-block}
+.js .hero__title .sw__i{transform:translate3d(0,125%,0);transition:transform 1.05s var(--ease);transition-delay:var(--wd,0ms)}
+.js body.is-loaded .hero__title .sw__i{transform:none}
+.js [data-split]:not(.hero__title) .sw__i{transform:translate3d(0,125%,0);transition:transform .95s var(--ease);transition-delay:var(--wd,0ms)}
+.js [data-split]:not(.hero__title).is-in .sw__i{transform:none}
+
+/* Scroll reveals (JS adds .is-in; without JS or with reduced motion everything is visible) */
+.js [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-reveal="left"]{transform:translate3d(-28px,0,0)}
+.js [data-reveal="right"]{transform:translate3d(28px,0,0)}
+.js [data-reveal="zoom"]{transform:translate3d(0,18px,0) scale(.965)}
+.js [data-reveal="pop"]{transform:translate3d(0,12px,0) scale(.86)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* Subtle scroll parallax on photographs (JS sets --py / --hy, in % of the element's own size) */
+[data-parallax]{transform:translate3d(0,var(--py,0%),0) scale(1.09);will-change:transform}
+.hero__scene .vscene{transform:translate3d(0,var(--hy,0px),0)}
 
 /* ===== 18. Responsive ===== */
 @media (max-width:1120px){
@@ -525,17 +626,11 @@ html.dialog-open .mobile-bar{display:none}
   .vscene{max-width:600px;margin:0 auto}
   .story__grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .story__photo{max-width:440px}
-  .svc-card--a,.svc-card--b{grid-column:span 6}
-  .svc-card--c,.svc-card--d{grid-column:span 6}
-  .svc-card--e{grid-column:span 12}
-  .svc-card--e .svc-card__body{min-height:0}
   .bikes__grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .bikes__media{order:2}
   .rev-top{grid-template-columns:minmax(0,1fr);gap:18px}
   .rev-score{justify-self:start}
   .rev-cards{grid-template-columns:minmax(0,1fr)}
-  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
-  .g-cta{aspect-ratio:auto;min-height:170px}
   .visit__grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .map-frame{aspect-ratio:16/10;min-height:0}
   .faq__grid{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -557,13 +652,12 @@ html.dialog-open .mobile-bar{display:none}
   .stats > div:nth-child(even){border-left:1px solid var(--line);padding-left:14px;margin-right:0;padding-right:0}
   .sec-head{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:24px}
   .sec-head__aside{justify-self:start;max-width:56ch;padding-bottom:0;font-size:15px}
-  .svc-card--a,.svc-card--b,.svc-card--c,.svc-card--d,.svc-card--e{grid-column:span 12}
-  .svc-card__media,.svc-card--a .svc-card__media{aspect-ratio:16/9}
-  .svc-card--type .svc-card__body{min-height:0}
   .rev-topics{display:block}
+  .g-view{--gh:clamp(300px,52vh,400px)}
   .g-item__overlay{opacity:1;background:linear-gradient(0deg,rgba(5,10,32,.82) 0%,rgba(5,10,32,0) 52%)}
   .g-item__t{font-size:1rem}
   .g-cta{padding:20px}
+  .svc-track .svc-card{width:min(84vw,380px)}
 }
 @media (max-width:600px){
   .header-wa{display:none}
@@ -577,10 +671,9 @@ html.dialog-open .mobile-bar{display:none}
   .brand__mark{width:32px;height:28px}
   .hero__actions .btn,.bikes__actions .btn,.cta-band__actions .btn,.visit__actions .btn{flex:1 1 100%;width:100%}
   .svc-card__body{padding:18px 18px 16px}
+  .svc-card--type .svc-card__body{min-height:260px}
   .rev-score{padding:12px 16px}
   .rev-score__num{font-size:3rem}
-  .g-grid{gap:8px}
-  .g-item__overlay{padding:10px}
   .lightbox__hint{font-size:11px}
   .footer__grid{grid-template-columns:minmax(0,1fr)}
 }
@@ -592,13 +685,21 @@ html.dialog-open .mobile-bar{display:none}
   .brand__sub{font-size:7.5px;letter-spacing:.24em}
   .menu-btn{gap:6px;padding:0 8px 0 9px}
   .strip__in{font-size:11.5px}
+  .ticker__toggle{right:8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .js .hero__copy > *,.js .hero__scene{opacity:1!important;transform:none!important}
-  .btn:hover,.svc-card:hover,.rev-card:hover{transform:none}
+  .js .hero__copy > *,.js .hero__scene,.js .hero__title{opacity:1!important;transform:none!important}
+  .sw__i{transform:none!important;transition:none!important}
+  .js [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .btn:hover,.svc-card:hover,.rev-card:hover,.svc-track .svc-card.is-current:hover{transform:none}
   .svc-card:hover .svc-card__media img,.g-item:hover img{transform:none}
+  html.js .svc-track .svc-card{transform:none!important;box-shadow:var(--shadow-card)!important}
+  .ticker__track{animation:none!important;transform:none!important}
+  .ticker__toggle,.ticker::after{display:none}
+  [data-parallax]{transform:none!important}
+  .hero__scene .vscene{transform:none!important}
 }
 
   </style>
@@ -690,6 +791,8 @@ html.dialog-open .mobile-bar{display:none}
   <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h8l2-8h-3"/><path d="M11 17l-1-6h5"/><path d="M16 7h3"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M3 3l6 6M16 3h5v5M21 3l-6 6M8 21H3v-5M3 21l6-6M16 21h5v-5M21 21l-6-6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 10-4.1-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
 </svg>
 
 <!-- ===== Top strip ===== -->
@@ -728,6 +831,7 @@ html.dialog-open .mobile-bar{display:none}
       </button>
     </div>
   </div>
+  <span class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></span>
 </header>
 
 <!-- ===== Mobile menu dialog ===== -->
@@ -771,7 +875,7 @@ html.dialog-open .mobile-bar{display:none}
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow eyebrow--yellow"><span class="eyebrow__rule" aria-hidden="true"></span>Lakeside-6 · Hallanchowk · Pokhara</p>
-      <h1 class="hero__title" id="hero-title">Trekking gear &amp; bike rental <em>since 1999.</em></h1>
+      <h1 class="hero__title" id="hero-title" data-split="hero">Trekking gear &amp; bike rental <em>since 1999.</em></h1>
       <p class="hero__lead">Buy or rent jackets, packs, boots and outdoor kit — then hire a motorbike or scooter to see Pokhara. One shop at Hallanchowk, Lakeside.</p>
       <p class="hero__rating">
         <span class="stars" aria-hidden="true"><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg></span>
@@ -820,102 +924,126 @@ html.dialog-open .mobile-bar{display:none}
 </section>
 
 <!-- ===== Ticker ===== -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
-    <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
-    <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
+<div class="ticker" data-ticker>
+  <div class="ticker__track" aria-hidden="true">
+      <div class="ticker__group">
+        <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
+        <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
+      </div>
+      <div class="ticker__group">
+        <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
+        <span>Trekking gear <i>✦</i></span><span>Bike rental <i>✦</i></span><span>Outdoor equipment <i>✦</i></span><span>Buy <i>✦</i></span><span>Rent <i>✦</i></span><span>Sell <i>✦</i></span><span>Exchange <i>✦</i></span><span>Trekking guides <i>✦</i></span>
+      </div>
   </div>
+  <button class="ticker__toggle" type="button" data-ticker-toggle aria-pressed="false" aria-label="Pause scrolling ticker">
+    <svg class="ico ticker__ico-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+    <svg class="ico ticker__ico-play" aria-hidden="true"><use href="#i-play"/></svg>
+  </button>
 </div>
 
 <!-- ===== Story / since 1999 ===== -->
 <section class="story" id="about" aria-labelledby="about-title">
   <div class="wrap story__grid">
-    <figure class="story__photo">
-      <img src="/demos/baba-trekking/img/sign-old.webp" width="960" height="1200" alt="The daytime storefront of Baba Trekking Shop in Pokhara with its original sign reading 'Baba Trekking Shop and Motorbike Rental, Lakeside-6, Pokhara Hallanchowk', surrounded by hanging jackets, trousers, backpacks and trekking poles." loading="lazy" decoding="async">
+    <figure class="story__photo" data-reveal="zoom">
+      <img src="/demos/baba-trekking/img/sign-old.webp" width="960" height="1200" alt="The daytime storefront of Baba Trekking Shop in Pokhara with its original sign reading 'Baba Trekking Shop and Motorbike Rental, Lakeside-6, Pokhara Hallanchowk', surrounded by hanging jackets, trousers, backpacks and trekking poles." loading="lazy" decoding="async" data-parallax="0.045">
     </figure>
     <div class="story__copy">
-      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Our story</p>
-      <h2 class="h2" id="about-title">Same shop. Same chowk. <span class="hl">Since 1999.</span></h2>
-      <p class="lead">Baba Trekking Shop has stood on Lakeside at Hallanchowk since 1999. The old sign outside says it plainly — <em>for buy, sell, rent and exchange</em> — trekking gear, outdoor equipment and motorbike hire, all from one shop.</p>
-      <p>Today the racks are stacked with down jackets, backpacks, hiking boots and tees, and the shop still rents motorbikes and scooters beside the gear. It's a long-running local place: 95 Google reviews, every one of them five stars, keep mentioning the gear, the scooter hire and the welcome.</p>
-      <blockquote class="story__quote">“For buy, sell, rent and exchange — experience trekking guide &amp; motorbike hire.”<cite>The old signboard · Lakeside-6, Hallanchowk</cite></blockquote>
-      <dl class="stats">
-        <div><dt>Established</dt><dd>1999</dd><small>On Lakeside</small></div>
-        <div><dt>Google rating</dt><dd>5.0<span>★</span></dd><small>All five-star</small></div>
-        <div><dt>Reviews</dt><dd>95</dd><small>On Google Maps</small></div>
-        <div><dt>Open</dt><dd>7<span> days</span></dd><small>8 AM – 9:30 PM</small></div>
+      <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>Our story</p>
+      <h2 class="h2" id="about-title" data-split>Same shop. Same chowk. <span class="hl">Since 1999.</span></h2>
+      <p class="lead" data-reveal>Baba Trekking Shop has stood on Lakeside at Hallanchowk since 1999. The old sign outside says it plainly — <em>for buy, sell, rent and exchange</em> — trekking gear, outdoor equipment and motorbike hire, all from one shop.</p>
+      <p data-reveal>Today the racks are stacked with down jackets, backpacks, hiking boots and tees, and the shop still rents motorbikes and scooters beside the gear. It's a long-running local place: 95 Google reviews, every one of them five stars, keep mentioning the gear, the scooter hire and the welcome.</p>
+      <blockquote class="story__quote" data-reveal>“For buy, sell, rent and exchange — experience trekking guide &amp; motorbike hire.”<cite>The old signboard · Lakeside-6, Hallanchowk</cite></blockquote>
+      <dl class="stats" data-stagger="90">
+        <div data-reveal><dt>Established</dt><dd><span class="stat-num" data-count="1999" data-from="1900">1999</span></dd><small>On Lakeside</small></div>
+        <div data-reveal><dt>Google rating</dt><dd><span class="stat-num" data-count="5.0">5.0</span><span>★</span></dd><small>All five-star</small></div>
+        <div data-reveal><dt>Reviews</dt><dd><span class="stat-num" data-count="95">95</span></dd><small>On Google Maps</small></div>
+        <div data-reveal><dt>Open</dt><dd><span class="stat-num" data-count="7">7</span><span> days</span></dd><small>8 AM – 9:30 PM</small></div>
       </dl>
     </div>
   </div>
 </section>
-<!-- ===== Services ===== -->
-<section class="services" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>What we do</p>
-        <h2 class="h2" id="services-title">Gear for the trek. <span class="hl">Bikes for the ride.</span></h2>
+<!-- ===== Services (horizontal rail: pinned on desktop, swipe rail elsewhere) ===== -->
+<section class="services" id="services" aria-labelledby="services-title" data-rail="services">
+  <div class="svc-sticky">
+    <div class="svc-layout">
+      <div class="svc-intro">
+        <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>What we do</p>
+        <h2 class="h2" id="services-title" data-split>Gear for the trek. <span class="hl">Bikes for the ride.</span></h2>
+        <p class="svc-intro__aside" data-reveal>Everything under one roof at Hallanchowk — buy or rent trekking kit, pick up outdoor equipment, trade in old gear and ask about guides. Hiring a bike? <a href="#bikes">See bike rental</a>.</p>
+        <div class="rail-meta svc-meta" data-reveal>
+          <div class="rail-meta__row">
+            <p class="rail-meta__count" aria-hidden="true"><b data-rail-cur>01</b><span>/ 05</span></p>
+            <div class="rail-meta__btns">
+              <button class="rail-btn" type="button" data-rail-prev aria-label="Previous service" disabled><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+              <button class="rail-btn" type="button" data-rail-next aria-label="Next service"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+            </div>
+          </div>
+          <div class="rail-bar" aria-hidden="true"><span data-rail-bar></span></div>
+          <p class="rail-meta__hint" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg><span class="rail-hint--pin">Scroll to explore all five services</span><span class="rail-hint--rail">Swipe or use the arrows</span></p>
+        </div>
       </div>
-      <p class="sec-head__aside">Everything under one roof at Hallanchowk — buy or rent trekking kit, pick up outdoor equipment, trade in old gear and ask about guides. Hiring a bike? <a href="#bikes">See bike rental</a>.</p>
-    </div>
 
-    <div class="svc-grid">
-      <article class="svc-card svc-card--a" aria-labelledby="svc-buy">
-        <div class="svc-card__media">
-          <img src="/demos/baba-trekking/img/svc-wall.webp" width="675" height="900" alt="Inside Baba Trekking Shop: a wall of black down jackets, hooded rain shells, backpacks, t-shirts, caps and boots." loading="lazy" decoding="async">
-        </div>
-        <div class="svc-card__body">
-          <div class="svc-card__top"><span class="svc-card__num">01</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-bag"/></svg></span></div>
-          <h3 id="svc-buy">Buy trekking gear</h3>
-          <p>Jackets, down layers, backpacks, boots, tees and trousers — pick up what you need for the trail, then carry it out the door.</p>
-          <p class="svc-card__tags">Jackets · Down · Packs · Boots · Tees</p>
-          <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20buying%20trekking%20gear.%20What%20do%20you%20have%20available%3F"><span class="tlink__t">Ask about buying gear</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-        </div>
-      </article>
+      <div class="svc-view" data-rail-view>
+        <div class="svc-track" data-rail-track>
+          <article class="svc-card" aria-labelledby="svc-buy">
+            <div class="svc-card__media">
+              <img src="/demos/baba-trekking/img/svc-wall.webp" width="675" height="900" alt="Inside Baba Trekking Shop: a wall of black down jackets, hooded rain shells, backpacks, t-shirts, caps and boots." loading="lazy" decoding="async">
+            </div>
+            <div class="svc-card__body">
+              <div class="svc-card__top"><span class="svc-card__num">01</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-bag"/></svg></span></div>
+              <h3 id="svc-buy">Buy trekking gear</h3>
+              <p>Jackets, down layers, backpacks, boots, tees and trousers — pick up what you need for the trail, then carry it out the door.</p>
+              <p class="svc-card__tags">Jackets · Down · Packs · Boots · Tees</p>
+              <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20buying%20trekking%20gear.%20What%20do%20you%20have%20available%3F"><span class="tlink__t">Ask about buying gear</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            </div>
+          </article>
 
-      <article class="svc-card svc-card--b" aria-labelledby="svc-rent">
-        <div class="svc-card__media">
-          <img src="/demos/baba-trekking/img/svc-packs.webp" width="675" height="900" alt="A rack of yellow, blue, pink and orange trekking jackets in Baba Trekking Shop with backpacks hanging above them." loading="lazy" decoding="async">
-        </div>
-        <div class="svc-card__body">
-          <div class="svc-card__top"><span class="svc-card__num">02</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-tag"/></svg></span></div>
-          <h3 id="svc-rent">Rent trekking gear</h3>
-          <p>Don't want to buy? Rent gear for your trek and return it when you're back. Send us your dates and what you need.</p>
-          <p class="svc-card__tags">Trekking kit on hire</p>
-          <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20renting%20trekking%20gear%20for%20my%20trek.%20What%27s%20available%3F"><span class="tlink__t">Ask about renting gear</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-        </div>
-      </article>
+          <article class="svc-card" aria-labelledby="svc-rent">
+            <div class="svc-card__media">
+              <img src="/demos/baba-trekking/img/svc-packs.webp" width="675" height="900" alt="A rack of yellow, blue, pink and orange trekking jackets in Baba Trekking Shop with backpacks hanging above them." loading="lazy" decoding="async">
+            </div>
+            <div class="svc-card__body">
+              <div class="svc-card__top"><span class="svc-card__num">02</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-tag"/></svg></span></div>
+              <h3 id="svc-rent">Rent trekking gear</h3>
+              <p>Don't want to buy? Rent gear for your trek and return it when you're back. Send us your dates and what you need.</p>
+              <p class="svc-card__tags">Trekking kit on hire</p>
+              <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20renting%20trekking%20gear%20for%20my%20trek.%20What%27s%20available%3F"><span class="tlink__t">Ask about renting gear</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            </div>
+          </article>
 
-      <article class="svc-card svc-card--c" aria-labelledby="svc-outdoor">
-        <div class="svc-card__media">
-          <img src="/demos/baba-trekking/img/svc-boots.webp" width="678" height="900" alt="Shelves of hiking boots, shoes and sandals in boxes inside Baba Trekking Shop." loading="lazy" decoding="async">
-        </div>
-        <div class="svc-card__body">
-          <div class="svc-card__top"><span class="svc-card__num">03</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-tent"/></svg></span></div>
-          <h3 id="svc-outdoor">Outdoor equipment</h3>
-          <p>Tents, sleeping bags, poles, bottles, caps and the essentials that go with them.</p>
-          <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20outdoor%20equipment%20%E2%80%94%20tents%2C%20sleeping%20bags%2C%20poles%20or%20other%20gear."><span class="tlink__t">Ask about equipment</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-        </div>
-      </article>
+          <article class="svc-card" aria-labelledby="svc-outdoor">
+            <div class="svc-card__media">
+              <img src="/demos/baba-trekking/img/svc-boots.webp" width="678" height="900" alt="Shelves of hiking boots, shoes and sandals in boxes inside Baba Trekking Shop." loading="lazy" decoding="async">
+            </div>
+            <div class="svc-card__body">
+              <div class="svc-card__top"><span class="svc-card__num">03</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-tent"/></svg></span></div>
+              <h3 id="svc-outdoor">Outdoor equipment</h3>
+              <p>Tents, sleeping bags, poles, bottles, caps and the essentials that go with them.</p>
+              <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20outdoor%20equipment%20%E2%80%94%20tents%2C%20sleeping%20bags%2C%20poles%20or%20other%20gear."><span class="tlink__t">Ask about equipment</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            </div>
+          </article>
 
-      <article class="svc-card svc-card--type svc-card--d" aria-labelledby="svc-exchange">
-        <div class="svc-card__body">
-          <div class="svc-card__top"><span class="svc-card__num">04</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span></div>
-          <h3 id="svc-exchange">Buy, sell &amp; exchange</h3>
-          <p>Outgrown your kit? The sign outside has said “buy, sell, rent and exchange” from the start — ask us about selling or swapping your gear.</p>
-          <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20buying%2C%20selling%20or%20exchanging%20gear."><span class="tlink__t">Ask about selling or exchange</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-        </div>
-      </article>
+          <article class="svc-card svc-card--type svc-card--d" aria-labelledby="svc-exchange">
+            <span class="svc-card__ghost" aria-hidden="true"><svg><use href="#i-swap"/></svg></span>
+            <div class="svc-card__body">
+              <div class="svc-card__top"><span class="svc-card__num">04</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span></div>
+              <h3 id="svc-exchange">Buy, sell &amp; exchange</h3>
+              <p>Outgrown your kit? The sign outside has said “buy, sell, rent and exchange” from the start — ask us about selling or swapping your gear.</p>
+              <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20buying%2C%20selling%20or%20exchanging%20gear."><span class="tlink__t">Ask about selling or exchange</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            </div>
+          </article>
 
-      <article class="svc-card svc-card--type svc-card--yellow svc-card--e" aria-labelledby="svc-guide">
-        <div class="svc-card__body">
-          <div class="svc-card__top"><span class="svc-card__num">05</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span></div>
-          <h3 id="svc-guide">Trekking guide</h3>
-          <p>Planning a route and want a guide? Ask us about trekking-guide hire — the shop has offered guide arrangements alongside its gear and bike hire.</p>
-          <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20trekking-guide%20hire%20for%20my%20trek."><span class="tlink__t">Ask about guides</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <article class="svc-card svc-card--type svc-card--yellow svc-card--e" aria-labelledby="svc-guide">
+            <span class="svc-card__ghost" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
+            <div class="svc-card__body">
+              <div class="svc-card__top"><span class="svc-card__num">05</span><span class="svc-card__ico" aria-hidden="true"><svg class="ico"><use href="#i-compass"/></svg></span></div>
+              <h3 id="svc-guide">Trekking guide</h3>
+              <p>Planning a route and want a guide? Ask us about trekking-guide hire — the shop has offered guide arrangements alongside its gear and bike hire.</p>
+              <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20trekking-guide%20hire%20for%20my%20trek."><span class="tlink__t">Ask about guides</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -924,22 +1052,22 @@ html.dialog-open .mobile-bar{display:none}
 <section class="bikes" id="bikes" aria-labelledby="bikes-title">
   <div class="wrap bikes__grid">
     <div class="bikes__copy">
-      <p class="eyebrow eyebrow--yellow"><span class="eyebrow__rule" aria-hidden="true"></span>Bike rental</p>
-      <h2 class="h2 h2--light" id="bikes-title">Two wheels. <span class="hl">One Lakeside base.</span></h2>
-      <p class="lead lead--dark">The main signboard says “BIKE RENTAL”, and two signs inside the shop read “BIKE FOR RENT” and “SCOOTER RENT”. Hire a motorbike or scooter from Hallanchowk for lakeside rides and day trips around Pokhara.</p>
-      <ul class="bikes__list">
-        <li><span>01</span><div><h3>Motorbikes &amp; scooters</h3><p>Hire from the same shop that fits you out for the trek.</p></div></li>
-        <li><span>02</span><div><h3>Rates &amp; availability</h3><p>Message us on WhatsApp for today's price and what's free.</p></div></li>
-        <li><span>03</span><div><h3>Pick-up at the shop</h3><p>Lakeside-6, Hallanchowk — open every day, 8:00 AM to 9:30 PM.</p></div></li>
+      <p class="eyebrow eyebrow--yellow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>Bike rental</p>
+      <h2 class="h2 h2--light" id="bikes-title" data-split>Two wheels. <span class="hl">One Lakeside base.</span></h2>
+      <p class="lead lead--dark" data-reveal>The main signboard says “BIKE RENTAL”, and two signs inside the shop read “BIKE FOR RENT” and “SCOOTER RENT”. Hire a motorbike or scooter from Hallanchowk for lakeside rides and day trips around Pokhara.</p>
+      <ul class="bikes__list" data-stagger="90">
+        <li data-reveal><span>01</span><div><h3>Motorbikes &amp; scooters</h3><p>Hire from the same shop that fits you out for the trek.</p></div></li>
+        <li data-reveal><span>02</span><div><h3>Rates &amp; availability</h3><p>Message us on WhatsApp for today's price and what's free.</p></div></li>
+        <li data-reveal><span>03</span><div><h3>Pick-up at the shop</h3><p>Lakeside-6, Hallanchowk — open every day, 8:00 AM to 9:30 PM.</p></div></li>
       </ul>
-      <div class="bikes__actions">
+      <div class="bikes__actions" data-reveal>
         <a class="btn btn--primary" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%27d%20like%20to%20ask%20about%20renting%20a%20motorbike%20or%20scooter.%20What%27s%20available%20and%20what%27s%20the%20rate%3F"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Check bike availability</a>
         <a class="btn btn--ghost-dark" href="tel:+9779817184056"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call 981-7184056</a>
       </div>
-      <p class="bikes__note">Ask us what deposit and licence or passport details you'll need before you ride.</p>
+      <p class="bikes__note" data-reveal>Ask us what deposit and licence or passport details you'll need before you ride.</p>
     </div>
-    <figure class="bikes__media">
-      <img src="/demos/baba-trekking/img/bike-shop.webp" width="1300" height="503" alt="Inside Baba Trekking Shop: rolled sleeping bags and backpacks on high shelves above signs reading 'BIKE FOR RENT' and 'SCOOTER RENT', with down jackets and the street outside the window." loading="lazy" decoding="async">
+    <figure class="bikes__media" data-reveal="zoom">
+      <img src="/demos/baba-trekking/img/bike-shop.webp" width="1300" height="503" alt="Inside Baba Trekking Shop: rolled sleeping bags and backpacks on high shelves above signs reading 'BIKE FOR RENT' and 'SCOOTER RENT', with down jackets and the street outside the window." loading="lazy" decoding="async" data-parallax="0.035">
       <span class="bikes__tag" aria-hidden="true"><svg class="ico"><use href="#i-scooter"/></svg>Bike &amp; scooter hire</span>
     </figure>
   </div>
@@ -950,10 +1078,10 @@ html.dialog-open .mobile-bar{display:none}
   <div class="wrap">
     <div class="rev-top">
       <div>
-        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Google reviews</p>
-        <h2 class="h2" id="reviews-title">Ninety-five reviews. <span class="hl">All five stars.</span></h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>Google reviews</p>
+        <h2 class="h2" id="reviews-title" data-split>Ninety-five reviews. <span class="hl">All five stars.</span></h2>
       </div>
-      <div class="rev-score">
+      <div class="rev-score" data-reveal="right">
         <span class="rev-score__num" aria-hidden="true">5.0</span>
         <div>
           <span class="stars stars--lg" aria-hidden="true"><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg></span>
@@ -964,136 +1092,160 @@ html.dialog-open .mobile-bar{display:none}
 
     <div class="rev-body">
       <div class="rev-topics">
-        <p class="rev-topics__k">What reviewers mention</p>
-        <ul class="chips" aria-label="Review topics and how often they are mentioned on Google">
-          <li>Friendly staff <b>6</b></li>
-          <li>Trekking gear <b>4</b></li>
-          <li>Gears <b>4</b></li>
-          <li>Behaviour <b>3</b></li>
-          <li>Bike rental <b>2</b></li>
-          <li>Jacket <b>2</b></li>
-          <li>Local hospitality <b>2</b></li>
-          <li>Discount <b>2</b></li>
-          <li>Scooter <b>2</b></li>
-          <li>Business <b>2</b></li>
+        <p class="rev-topics__k" data-reveal>What reviewers mention</p>
+        <ul class="chips" aria-label="Review topics and how often they are mentioned on Google" data-stagger="45">
+          <li data-reveal="pop">Friendly staff <b>6</b></li>
+          <li data-reveal="pop">Trekking gear <b>4</b></li>
+          <li data-reveal="pop">Gears <b>4</b></li>
+          <li data-reveal="pop">Behaviour <b>3</b></li>
+          <li data-reveal="pop">Bike rental <b>2</b></li>
+          <li data-reveal="pop">Jacket <b>2</b></li>
+          <li data-reveal="pop">Local hospitality <b>2</b></li>
+          <li data-reveal="pop">Discount <b>2</b></li>
+          <li data-reveal="pop">Scooter <b>2</b></li>
+          <li data-reveal="pop">Business <b>2</b></li>
         </ul>
-        <a class="tlink" href="https://www.google.com/maps/place/?q=place_id:ChIJn0L-QVyVlTkRI2A-LZL-cRo" target="_blank" rel="noopener noreferrer"><span class="tlink__t">Read all 95 reviews on Google</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <a class="tlink" href="https://www.google.com/maps/place/?q=place_id:ChIJn0L-QVyVlTkRI2A-LZL-cRo" target="_blank" rel="noopener noreferrer" data-reveal><span class="tlink__t">Read all 95 reviews on Google</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
       </div>
 
-      <div class="rev-cards">
-        <article class="rev-card">
-          <div class="rev-card__top">
-            <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
-            <span class="rev-card__mark" aria-hidden="true">“</span>
-          </div>
-          <blockquote><p>I found best quality equipment and eco friendly environment. Also had a great shopping experience at Baba trekking shop and bike rental! highly recommended for anyone looking for quality gear in pokhara. will definitely visit soon ❤️</p></blockquote>
-          <div class="rev-card__foot">
-            <span class="rev-avatar" aria-hidden="true">K</span>
-            <div><p class="rev-card__name">K.P Entertainment</p><p class="rev-card__meta">1 review · 2 photos · 2 months ago</p></div>
-          </div>
-        </article>
+      <div class="rev-cards" data-stagger="110">
+        <div class="rev-item" data-reveal>
+          <article class="rev-card">
+            <div class="rev-card__top">
+              <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <span class="rev-card__mark" aria-hidden="true">“</span>
+            </div>
+            <blockquote><p>I found best quality equipment and eco friendly environment. Also had a great shopping experience at Baba trekking shop and bike rental! highly recommended for anyone looking for quality gear in pokhara. will definitely visit soon ❤️</p></blockquote>
+            <div class="rev-card__foot">
+              <span class="rev-avatar" aria-hidden="true">K</span>
+              <div><p class="rev-card__name">K.P Entertainment</p><p class="rev-card__meta">1 review · 2 photos · 2 months ago</p></div>
+            </div>
+          </article>
+        </div>
 
-        <article class="rev-card">
-          <div class="rev-card__top">
-            <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
-            <span class="rev-card__mark" aria-hidden="true">“</span>
-          </div>
-          <blockquote><p>Great experience with baba trekking shop! Highly recommended ❤️</p></blockquote>
-          <div class="rev-card__foot">
-            <span class="rev-avatar" aria-hidden="true">V</span>
-            <div><p class="rev-card__name">Vinay Rampariya</p><p class="rev-card__meta">2 reviews · 4 photos · a month ago</p></div>
-          </div>
-        </article>
+        <div class="rev-item" data-reveal>
+          <article class="rev-card">
+            <div class="rev-card__top">
+              <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <span class="rev-card__mark" aria-hidden="true">“</span>
+            </div>
+            <blockquote><p>Great experience with baba trekking shop! Highly recommended ❤️</p></blockquote>
+            <div class="rev-card__foot">
+              <span class="rev-avatar" aria-hidden="true">V</span>
+              <div><p class="rev-card__name">Vinay Rampariya</p><p class="rev-card__meta">2 reviews · 4 photos · a month ago</p></div>
+            </div>
+          </article>
+        </div>
 
-        <article class="rev-card">
-          <div class="rev-card__top">
-            <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
-            <span class="rev-card__mark" aria-hidden="true">“</span>
-          </div>
-          <blockquote><p>Product quality and owner friendliness is very good trekking with this shop gadget is very nice 😊 …</p></blockquote>
-          <div class="rev-card__foot">
-            <span class="rev-avatar" aria-hidden="true">F</span>
-            <div><p class="rev-card__name">Fenil Patel</p><p class="rev-card__meta">4 reviews · 7 photos · a month ago</p></div>
-          </div>
-        </article>
+        <div class="rev-item" data-reveal>
+          <article class="rev-card">
+            <div class="rev-card__top">
+              <span class="stars" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <span class="rev-card__mark" aria-hidden="true">“</span>
+            </div>
+            <blockquote><p>Product quality and owner friendliness is very good trekking with this shop gadget is very nice 😊 …</p></blockquote>
+            <div class="rev-card__foot">
+              <span class="rev-avatar" aria-hidden="true">F</span>
+              <div><p class="rev-card__name">Fenil Patel</p><p class="rev-card__meta">4 reviews · 7 photos · a month ago</p></div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<!-- ===== Gallery ===== -->
-<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+<!-- ===== Gallery (horizontal filmstrip) ===== -->
+<section class="gallery" id="gallery" aria-labelledby="gallery-title" data-rail="gallery">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>In the shop &amp; on the trail</p>
-        <h2 class="h2" id="gallery-title">A look <span class="hl">around.</span></h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>In the shop &amp; on the trail</p>
+        <h2 class="h2" id="gallery-title" data-split>A look <span class="hl">around.</span></h2>
       </div>
-      <p class="sec-head__aside lead">Nine frames from the shop's public Google photos — customers trying on gear at Hallanchowk, and a few views sent back from the trail. Tap any photo to open it full-screen.</p>
+      <p class="sec-head__aside lead" data-reveal>Nine frames from the shop's public Google photos — customers trying on gear at Hallanchowk, and a few views sent back from the trail. Drag, swipe or use the arrows; tap any photo to open it full-screen.</p>
     </div>
+  </div>
 
-    <ul class="g-grid" id="g-grid">
-      <li class="g-feature">
+  <div class="g-view" data-rail-view>
+    <ul class="g-track" id="g-grid" data-rail-track>
+      <li class="g-slide g-slide--wide">
         <button class="g-item" type="button" data-title="Trying on gear in the shop" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-1.webp" width="900" height="675" alt="Four customers in caps and casual clothes pose for a group selfie inside Baba Trekking Shop, with rows of colourful down jackets and backpacks hanging behind them." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Trying on gear in the shop</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Packing up for the trail" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-2.webp" width="678" height="900" alt="Three customers standing among hanging backpacks and jackets in the shop, one holding a large bright teal bag." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Packing up for the trail</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Gear picked, ready to go" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-3.webp" width="678" height="900" alt="A group of customers with backpacks on the wall behind them, holding a teal gear bag and giving thumbs up inside the shop." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Gear picked, ready to go</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Choosing a jacket" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-4.webp" width="678" height="900" alt="Customers browsing racks of down jackets and backpacks inside the shop, one in a light cap and another in a red jacket." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Choosing a jacket</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="The jacket wall" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-5.webp" width="675" height="900" alt="Two customers standing beneath bright ceiling lights in front of shelves packed with colourful down jackets and backpacks." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">The jacket wall</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Fitting friends" data-cat="In the shop">
           <img src="/demos/baba-trekking/img/g-shop-6.webp" width="675" height="900" alt="A customer in a red jacket and a friend in a blue jacket trying on gear beside the shop's racks of jackets and bags." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Fitting friends</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Himalayan peak at dusk" data-cat="On the trail">
           <img src="/demos/baba-trekking/img/g-trail-1.webp" width="675" height="900" alt="A guest's photo of a snow-capped Himalayan peak fading into the night sky, seen from a trekking stop." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Himalayan peak at dusk</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="Annapurna Base Camp" data-cat="On the trail">
           <img src="/demos/baba-trekking/img/g-trail-2.webp" width="675" height="900" alt="A trekker in a red down jacket and cap holding a pole at the Annapurna Base Camp sign, with prayer flags and snowy peaks behind." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">Annapurna Base Camp</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li>
+      <li class="g-slide">
         <button class="g-item" type="button" data-title="On the green trail" data-cat="On the trail">
           <img src="/demos/baba-trekking/img/g-trail-3.webp" width="675" height="900" alt="A trekker in a cap with a yellow backpack walking a narrow dirt path through lush green forest." loading="lazy" decoding="async">
           <span class="g-item__overlay" aria-hidden="true"><span class="g-item__t">On the green trail</span><span class="g-item__v">View<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span>
         </button>
       </li>
-      <li class="g-cta">
-        <div>
-          <p class="g-cta__k">Like what you see?</p>
-          <p class="g-cta__t">Gear up. Ride out.</p>
+      <li class="g-slide g-slide--cta">
+        <div class="g-cta">
+          <div>
+            <p class="g-cta__k">Like what you see?</p>
+            <p class="g-cta__t">Gear up. Ride out.</p>
+          </div>
+          <a class="btn btn--primary" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%20saw%20the%20photos%20on%20your%20website%20and%20would%20like%20to%20ask%20about%20trekking%20gear%20and%20bike%20rental."><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
         </div>
-        <a class="btn btn--primary" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%20saw%20the%20photos%20on%20your%20website%20and%20would%20like%20to%20ask%20about%20trekking%20gear%20and%20bike%20rental."><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
       </li>
     </ul>
+  </div>
+
+  <div class="wrap">
+    <div class="rail-meta g-meta" data-reveal>
+      <div class="rail-meta__row">
+        <p class="rail-meta__count" aria-hidden="true"><b data-rail-cur>01</b><span>/ 09</span></p>
+        <div class="rail-meta__btns">
+          <button class="rail-btn" type="button" data-rail-prev aria-label="Previous photos" disabled><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="rail-btn" type="button" data-rail-next aria-label="Next photos"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+      <div class="rail-bar" aria-hidden="true"><span data-rail-bar></span></div>
+      <p class="rail-meta__hint" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg>Drag, swipe or use the arrows</p>
+    </div>
   </div>
 </section>
 
@@ -1101,19 +1253,19 @@ html.dialog-open .mobile-bar{display:none}
 <section class="visit" id="visit" aria-labelledby="visit-title">
   <div class="wrap visit__grid">
     <div class="visit__info">
-      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Find the shop</p>
-      <h2 class="h2" id="visit-title">Come to <span class="hl">Hallanchowk.</span></h2>
-      <p class="lead">Baba Trekking Shop is on Lakeside at Hallanchowk, Lakeside-6, Pokhara — look for the blue “Baba Trekking Shop” signboard above the open doorway.</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>Find the shop</p>
+      <h2 class="h2" id="visit-title" data-split>Come to <span class="hl">Hallanchowk.</span></h2>
+      <p class="lead" data-reveal>Baba Trekking Shop is on Lakeside at Hallanchowk, Lakeside-6, Pokhara — look for the blue “Baba Trekking Shop” signboard above the open doorway.</p>
 
-      <div class="info-list">
-        <div class="info-row">
+      <div class="info-list" data-stagger="80">
+        <div class="info-row" data-reveal>
           <span class="info-row__ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></span>
           <div>
             <p class="info-row__k">Address</p>
             <p class="info-row__v">Lakeside-6, Hallanchowk,<br>Pokhara, Gandaki Province 33700<small>Google Maps: Lakeside Rd, Pokhara 33700 · Plus code 6X75+J6</small></p>
           </div>
         </div>
-        <div class="info-row">
+        <div class="info-row" data-reveal>
           <span class="info-row__ico" aria-hidden="true"><svg class="ico"><use href="#i-clock"/></svg></span>
           <div>
             <p class="info-row__k">Hours</p>
@@ -1123,7 +1275,7 @@ html.dialog-open .mobile-bar{display:none}
             <p class="info-row__k" style="margin-top:6px;letter-spacing:.04em;text-transform:none;font-weight:400;font-size:12.5px">From Google Maps, checked 31 Dec 2026. Festival days can differ — message first.</p>
           </div>
         </div>
-        <div class="info-row">
+        <div class="info-row" data-reveal>
           <span class="info-row__ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <div>
             <p class="info-row__k">Call or WhatsApp</p>
@@ -1133,13 +1285,13 @@ html.dialog-open .mobile-bar{display:none}
         </div>
       </div>
 
-      <div class="visit__actions">
+      <div class="visit__actions" data-reveal>
         <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.2141073%2C83.9580087&amp;destination_place_id=ChIJn0L-QVyVlTkRI2A-LZL-cRo" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
         <a class="btn btn--outline" href="tel:+9779817184056"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call the shop</a>
       </div>
     </div>
 
-    <div class="visit__map">
+    <div class="visit__map" data-reveal="zoom">
       <div class="map-frame">
         <span class="map-chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Lakeside-6 · Hallanchowk</span>
         <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=83.9502%2C28.2105%2C83.9658%2C28.2177&amp;layer=mapnik&amp;marker=28.2141073%2C83.9580087" title="Map showing Baba Trekking Shop and Bike Rental at Lakeside-6, Hallanchowk, Pokhara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -1155,33 +1307,33 @@ html.dialog-open .mobile-bar{display:none}
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq__grid">
     <div class="faq__intro">
-      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>FAQ</p>
-      <h2 class="h2" id="faq-title">Good to <span class="hl">know.</span></h2>
-      <p>Something we haven't answered? Message the shop on WhatsApp at 981-7184056.</p>
-      <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%20have%20a%20question%20before%20visiting.%20Could%20you%20help%20me%3F"><span class="tlink__t">Ask on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+      <p class="eyebrow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>FAQ</p>
+      <h2 class="h2" id="faq-title" data-split>Good to <span class="hl">know.</span></h2>
+      <p data-reveal>Something we haven't answered? Message the shop on WhatsApp at 981-7184056.</p>
+      <a class="tlink" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%20have%20a%20question%20before%20visiting.%20Could%20you%20help%20me%3F" data-reveal><span class="tlink__t">Ask on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
     </div>
-    <div class="faq-list">
-      <details class="faq-item" name="faq" open>
+    <div class="faq-list" data-stagger="70">
+      <details class="faq-item" name="faq" open data-reveal>
         <summary><span>Do you sell trekking gear, or only rent it?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>Both. The shop sells and rents trekking gear, and the old signboard also says “for buy, sell, rent and exchange”. On the racks you'll find jackets, backpacks, boots, tees, trousers and caps. Message on WhatsApp to check what's in stock in your size.</p></div>
       </details>
-      <details class="faq-item" name="faq">
+      <details class="faq-item" name="faq" data-reveal>
         <summary><span>Can I rent a motorbike or scooter?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>Yes — the main signboard lists “Bike Rental”, and signs inside the shop read “BIKE FOR RENT” and “SCOOTER RENT”. Message on WhatsApp for today's availability, rate and what paperwork or deposit you'll need to bring.</p></div>
       </details>
-      <details class="faq-item" name="faq">
+      <details class="faq-item" name="faq" data-reveal>
         <summary><span>How much does trekking gear rental cost?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>Rates depend on the item and how many days you need it, so there is no single price to quote here. Send the shop a WhatsApp message with your dates and the gear you want, and they can give you an exact price.</p></div>
       </details>
-      <details class="faq-item" name="faq">
+      <details class="faq-item" name="faq" data-reveal>
         <summary><span>Can you arrange a trekking guide?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>The old signboard reads “Experience Trekking Guide &amp; Motorbike hire”, so the shop has offered guide arrangements alongside gear and bike hire. Message on WhatsApp to ask what they can arrange for your trek right now.</p></div>
       </details>
-      <details class="faq-item" name="faq">
+      <details class="faq-item" name="faq" data-reveal>
         <summary><span>Do you buy or exchange used gear?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>“For buy, Sell, rent and Exchange” has been on the sign since the early days. If you've finished a trek and want to sell or swap gear, send a photo and details on WhatsApp and ask what they can offer.</p></div>
       </details>
-      <details class="faq-item" name="faq">
+      <details class="faq-item" name="faq" data-reveal>
         <summary><span>Where exactly is the shop, and when is it open?</span><span class="faq-item__ico" aria-hidden="true"></span></summary>
         <div class="faq-item__body"><p>At Lakeside-6, Hallanchowk, Pokhara (Google Maps: Lakeside Rd, Pokhara 33700 · Plus code 6X75+J6). It's open every day, 8:00 AM to 9:30 PM. Tap Get directions in the <a href="#visit">Visit section</a>, or call 981-7184056.</p></div>
       </details>
@@ -1193,16 +1345,16 @@ html.dialog-open .mobile-bar{display:none}
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="wrap cta-band__grid">
     <div>
-      <p class="eyebrow eyebrow--yellow"><span class="eyebrow__rule" aria-hidden="true"></span>Your next trek</p>
-      <h2 class="h2 h2--light" id="cta-title">Gear up.<br><span class="hl">Ride out.</span></h2>
+      <p class="eyebrow eyebrow--yellow" data-reveal><span class="eyebrow__rule" aria-hidden="true"></span>Your next trek</p>
+      <h2 class="h2 h2--light" id="cta-title" data-split>Gear up.<br><span class="hl">Ride out.</span></h2>
     </div>
-    <div>
-      <p class="cta-band__lead">Tell the shop what you need — buy or rent trekking gear, pick up outdoor equipment, or book a motorbike or scooter — and when. One WhatsApp message does it.</p>
-      <div class="cta-band__actions">
+    <div data-stagger="90">
+      <p class="cta-band__lead" data-reveal>Tell the shop what you need — buy or rent trekking gear, pick up outdoor equipment, or book a motorbike or scooter — and when. One WhatsApp message does it.</p>
+      <div class="cta-band__actions" data-reveal>
         <a class="btn btn--primary" href="https://wa.me/9779817184056?text=Namaste%20Baba%20Trekking%20Shop%21%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20trekking%20gear%20and%20bike%20rental."><svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
         <a class="btn btn--ghost-dark" href="tel:+9779817184056"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call 981-7184056</a>
       </div>
-      <p class="cta-band__trust"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg>5.0 from 95 Google reviews · Open daily 8:00 AM – 9:30 PM · Lakeside-6, Hallanchowk</p>
+      <p class="cta-band__trust" data-reveal><svg class="ico ico--fill" aria-hidden="true"><use href="#i-star"/></svg>5.0 from 95 Google reviews · Open daily 8:00 AM – 9:30 PM · Lakeside-6, Hallanchowk</p>
     </div>
   </div>
 </section>
@@ -1292,20 +1444,182 @@ html.dialog-open .mobile-bar{display:none}
     var doc = document.documentElement;
     var body = document.body;
     var pad2 = function (n) { return String(n).padStart(2, "0"); };
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+    /* Safety net: if any script error slips through, drop back to the plain (fully visible) page. */
+    window.addEventListener("error", function () { doc.classList.remove("js"); });
+
+    function prefersReduced() { return !!(reduceMQ && reduceMQ.matches); }
+    function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+    function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+    function raf(fn) { return (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(fn); }
+    function onMediaChange(mq, fn) {
+      if (!mq) { return; }
+      if (mq.addEventListener) { mq.addEventListener("change", fn); }
+      else if (mq.addListener) { mq.addListener(fn); }
+    }
+    function scrollYNow() { return window.pageYOffset || window.scrollY || 0; }
+    function jumpToY(top) {
+      try { window.scrollTo({ top: Math.round(top), left: 0, behavior: "instant" }); }
+      catch (err) { window.scrollTo(0, Math.round(top)); }
+    }
+    function slideToY(top) {
+      try { window.scrollTo({ top: Math.round(top), left: 0, behavior: "smooth" }); }
+      catch (err) { window.scrollTo(0, Math.round(top)); }
+    }
 
     /* ---- Page entrance (hero only, runs once) ---- */
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { body.classList.add("is-loaded"); });
+    raf(function () {
+      raf(function () { body.classList.add("is-loaded"); });
     });
 
-    /* ---- Header state + active nav link ---- */
+    /* ---- Shared left edge for full-bleed rails (matches .wrap content edge) ---- */
+    var railLeft = null;
+    function measureRailLeft() {
+      var probe = $(".site-header__in") || $(".wrap");
+      if (!probe) { return; }
+      var cs = window.getComputedStyle(probe);
+      var left = Math.round(probe.getBoundingClientRect().left + parseFloat(cs.paddingLeft || "0"));
+      if (left !== railLeft) {
+        railLeft = left;
+        doc.style.setProperty("--rail-left", left + "px");
+      }
+    }
+    measureRailLeft();
+    window.addEventListener("resize", measureRailLeft, { passive: true });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measureRailLeft); }
+
+    /* ---- Split headings into masked words (text content is unchanged) ---- */
+    function splitWords(root) {
+      if (!root || root.getAttribute("data-split-done") === "1") { return; }
+      var words = [];
+      function walk(node) {
+        var child = node.firstChild;
+        while (child) {
+          var next = child.nextSibling;
+          if (child.nodeType === 3) {
+            var parts = child.nodeValue.split(/(\s+)/);
+            for (var i = 0; i < parts.length; i++) {
+              var part = parts[i];
+              if (!part) { continue; }
+              if (/^\s+$/.test(part)) {
+                node.insertBefore(document.createTextNode(" "), child);
+              } else {
+                var w = document.createElement("span");
+                w.className = "sw";
+                var inner = document.createElement("span");
+                inner.className = "sw__i";
+                inner.textContent = part;
+                w.appendChild(inner);
+                node.insertBefore(w, child);
+                words.push(inner);
+              }
+            }
+            node.removeChild(child);
+          } else if (child.nodeType === 1) {
+            var tag = child.tagName;
+            if (tag !== "BR" && !(child.classList && (child.classList.contains("sw") || child.classList.contains("sr-only")))) {
+              walk(child);
+            }
+          }
+          child = next;
+        }
+      }
+      walk(root);
+      root.setAttribute("data-split-done", "1");
+      var isHero = root.getAttribute("data-split") === "hero";
+      words.forEach(function (w, i) {
+        w.style.setProperty("--wd", (isHero ? 240 + i * 58 : i * 46) + "ms");
+      });
+    }
+    $$("[data-split]").forEach(splitWords);
+
+    /* ---- Stagger delays for children of [data-stagger] ---- */
+    $$("[data-stagger]").forEach(function (box) {
+      var step = parseFloat(box.getAttribute("data-stagger")) || 70;
+      var kids = Array.prototype.filter.call(box.children, function (c) {
+        return c.hasAttribute && c.hasAttribute("data-reveal");
+      });
+      kids.forEach(function (c, i) { c.style.setProperty("--d", (Math.min(i, 9) * step) + "ms"); });
+    });
+
+    /* ---- Count-up numbers (finish on the exact authored text) ---- */
+    function runCounter(el) {
+      var target = el.getAttribute("data-count");
+      var end = parseFloat(target);
+      var start = parseFloat(el.getAttribute("data-from") || "0");
+      if (isNaN(end) || isNaN(start) || !window.requestAnimationFrame) { el.textContent = target; return; }
+      var dec = (target.split(".")[1] || "").length;
+      var dur = 1500;
+      var t0 = null;
+      function frame(ts) {
+        if (t0 === null) { t0 = ts; }
+        var p = clamp((ts - t0) / dur, 0, 1);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (start + (end - start) * e).toFixed(dec);
+        if (p < 1) { raf(frame); } else { el.textContent = target; }
+      }
+      raf(frame);
+    }
+
+    /* ---- Scroll reveals + heading word reveals + counters ---- */
+    var revealEls = $$("[data-reveal]");
+    var splitHeads = $$("[data-split]").filter(function (el) { return !el.closest(".hero"); });
+    var countEls = $$("[data-count]");
+    var revealIO = null;
+
+    function revealAll() {
+      revealEls.forEach(function (el) { el.classList.add("is-in"); });
+      splitHeads.forEach(function (el) { el.classList.add("is-in"); });
+      countEls.forEach(function (el) { el.setAttribute("data-counted", "1"); el.textContent = el.getAttribute("data-count"); });
+    }
+
+    if ("IntersectionObserver" in window && reduceMQ) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var el = entry.target;
+          el.classList.add("is-in");
+          if (el.hasAttribute("data-count") && !el.hasAttribute("data-counted")) {
+            el.setAttribute("data-counted", "1");
+            if (prefersReduced()) { el.textContent = el.getAttribute("data-count"); }
+            else { runCounter(el); }
+          }
+          if (revealIO) { revealIO.unobserve(el); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
+      revealEls.forEach(function (el) { revealIO.observe(el); });
+      splitHeads.forEach(function (el) { revealIO.observe(el); });
+      countEls.forEach(function (el) { revealIO.observe(el); });
+      onMediaChange(reduceMQ, function () {
+        if (prefersReduced() && revealIO) { revealIO.disconnect(); revealIO = null; revealAll(); }
+      });
+    } else {
+      revealAll();
+    }
+
+    /* ---- Ticker pause / play ---- */
+    var ticker = $("[data-ticker]");
+    var tickerBtn = ticker ? $("[data-ticker-toggle]", ticker) : null;
+    if (ticker && tickerBtn) {
+      tickerBtn.addEventListener("click", function () {
+        var paused = ticker.classList.toggle("is-paused");
+        tickerBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      });
+    }
+
+    /* ---- Header state, active nav, reading progress + scroll subscribers ---- */
     var header = document.getElementById("site-header");
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
-    var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
-    var navTicking = false;
+    var navLinks = $$("[data-nav]");
+    var sections = $$("main > section");
+    var progressBar = document.getElementById("scroll-progress-bar");
+    var scrollFns = [];
+    var scrollTicking = false;
 
     function updateOnScroll() {
-      if (header) { header.classList.toggle("is-scrolled", window.scrollY > 12); }
+      var y = scrollYNow();
+      if (header) { header.classList.toggle("is-scrolled", y > 12); }
       var probe = window.innerHeight * 0.42;
       var currentId = null;
       for (var i = 0; i < sections.length; i++) {
@@ -1317,14 +1631,287 @@ html.dialog-open .mobile-bar{display:none}
         link.classList.toggle("is-active", on);
         if (on) { link.setAttribute("aria-current", "location"); } else { link.removeAttribute("aria-current"); }
       });
+      if (progressBar) {
+        var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        progressBar.style.transform = "scaleX(" + clamp(y / max, 0, 1).toFixed(4) + ")";
+      }
+      for (var k = 0; k < scrollFns.length; k++) { scrollFns[k](y); }
+    }
+    function onScroll() {
+      if (scrollTicking) { return; }
+      scrollTicking = true;
+      raf(function () { updateOnScroll(); scrollTicking = false; });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    /* ---- Photograph parallax + hero scene drift (scroll-linked, rAF) ---- */
+    var parallaxEls = $$("[data-parallax]");
+    var hero = $(".hero");
+    var heroScene = $(".hero__scene .vscene");
+    scrollFns.push(function () {
+      if (prefersReduced()) { return; }
+      var vh = window.innerHeight || 1;
+      for (var i = 0; i < parallaxEls.length; i++) {
+        var el = parallaxEls[i];
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -60 || r.top > vh + 60) { continue; }
+        var p = ((r.top + r.height / 2) - vh / 2) / ((vh + r.height) / 2);
+        var amp = parseFloat(el.getAttribute("data-parallax")) || 0.04;
+        el.style.setProperty("--py", (p * amp * 100).toFixed(2) + "%");
+      }
+      if (hero && heroScene) {
+        var hr = hero.getBoundingClientRect();
+        if (hr.bottom > 0) {
+          heroScene.style.setProperty("--hy", (Math.max(0, -hr.top) * 0.08).toFixed(1) + "px");
+        }
+      }
+    });
+
+    /* ---- Horizontal rails (services: pinned on desktop, native scroll otherwise; gallery: filmstrip) ---- */
+    function initRail(root, opts) {
+      var view = $("[data-rail-view]", root);
+      var track = $("[data-rail-track]", root);
+      var prev = $("[data-rail-prev]", root);
+      var next = $("[data-rail-next]", root);
+      var bar = $("[data-rail-bar]", root);
+      var cur = $("[data-rail-cur]", root);
+      var cards = track ? $$(opts.itemSel, track) : [];
+      if (!view || !track || !cards.length) { return null; }
+
+      var n = cards.length;
+      var countMax = opts.countMax || n;
+      var pinMQ = (opts.pin && window.matchMedia) ? window.matchMedia("(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)") : null;
+      var mode = "rail";
+      var travel = 0;
+      var rels = [];
+      var idx = -1;
+      var lastBar = -1;
+      var ticking = false;
+      var resizeRaf = null;
+      var drag = null;
+      var suppressClick = false;
+
+      function isPinned() { return mode === "pin" && !!pinMQ && pinMQ.matches; }
+
+      function readRels() {
+        rels = cards.map(function (c) { return c.offsetLeft - cards[0].offsetLeft; });
+      }
+
+      function getX() {
+        if (isPinned()) { return clamp(-root.getBoundingClientRect().top, 0, travel); }
+        return clamp(view.scrollLeft, 0, travel);
+      }
+
+      function indexFor(x) {
+        if (travel <= 0) { return 0; }
+        if (x >= travel - 2) { return n - 1; }
+        if (isPinned()) {
+          return clamp(Math.round((x / travel) * (n - 1)), 0, n - 1);
+        }
+        var best = 0, bestD = Infinity;
+        for (var i = 0; i < n; i++) {
+          var d = Math.abs(rels[i] - x);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      function render() {
+        var pinned = isPinned();
+        var x = getX();
+        if (pinned) {
+          track.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
+        } else if (track.style.transform) {
+          track.style.transform = "";
+        }
+        var p = travel > 0 ? clamp(x / travel, 0, 1) : 0;
+        var i = indexFor(x);
+        if (i !== idx) {
+          idx = i;
+          if (cur) { cur.textContent = pad2(Math.min(i + 1, countMax)); }
+          if (opts.current) {
+            cards.forEach(function (c, k) { c.classList.toggle("is-current", k === i); });
+          }
+        }
+        if (bar) {
+          var p2 = Math.round(p * 1000) / 1000;
+          if (p2 !== lastBar) { lastBar = p2; bar.style.transform = "scaleX(" + p2 + ")"; }
+        }
+        if (prev) { prev.disabled = x <= 2; }
+        if (next) { next.disabled = travel <= 0 || x >= travel - 2; }
+      }
+
+      function measure() {
+        if (isPinned()) {
+          var sticky = $(".svc-sticky", root);
+          travel = Math.max(0, Math.round(track.scrollWidth - view.clientWidth));
+          if (sticky) { root.style.height = (sticky.offsetHeight + travel) + "px"; }
+        } else {
+          root.style.height = "";
+          travel = Math.max(0, Math.round(view.scrollWidth - view.clientWidth));
+        }
+        readRels();
+        lastBar = -1;
+        view.classList.toggle("can-drag", !isPinned() && travel > 0);
+      }
+
+      function applyMode() {
+        var pinned = isPinned();
+        if (opts.pinClass) { doc.classList.toggle(opts.pinClass, pinned); }
+        if (!pinned && track.style.transform) { track.style.transform = ""; }
+        measure();
+        render();
+      }
+
+      function targetXFor(i) {
+        if (isPinned()) { return n > 1 ? (i / (n - 1)) * travel : 0; }
+        return clamp(rels[i], 0, travel);
+      }
+
+      function go(dir) {
+        var x = getX();
+        var i = indexFor(x);
+        /* Skip cards that clamp to the same position (tail of a rail can share the end stop) */
+        var targetX = x;
+        for (var k = i + dir; k >= 0 && k < n; k += dir) {
+          var tx = targetXFor(k);
+          if (Math.abs(tx - x) > 2) { targetX = tx; break; }
+        }
+        if (Math.abs(targetX - x) <= 2) { return; }
+        if (isPinned()) {
+          slideToY(root.getBoundingClientRect().top + scrollYNow() + targetX);
+        } else {
+          try { view.scrollTo({ left: Math.round(targetX), behavior: prefersReduced() ? "auto" : "smooth" }); }
+          catch (err) { view.scrollLeft = targetX; }
+        }
+      }
+
+      function cardTargetY(i) {
+        return root.getBoundingClientRect().top + scrollYNow() + targetXFor(i);
+      }
+
+      if (prev) { prev.addEventListener("click", function () { go(-1); }); }
+      if (next) { next.addEventListener("click", function () { go(1); }); }
+
+      view.addEventListener("scroll", function () {
+        if (isPinned()) {
+          /* Pinned mode is driven by window scroll only. Older browsers without overflow:clip
+             let the container itself scroll on focus — undo that so the track never shifts twice. */
+          if (view.scrollLeft !== 0) { view.scrollLeft = 0; }
+          return;
+        }
+        if (ticking) { return; }
+        ticking = true;
+        raf(function () { ticking = false; render(); });
+      }, { passive: true });
+
+      scrollFns.push(function () { if (isPinned()) { render(); } });
+
+      /* Keyboard focus inside the pinned rail brings the focused card into view */
+      track.addEventListener("focusin", function (e) {
+        if (!isPinned() || !e.target || !e.target.closest) { return; }
+        var card = e.target.closest(opts.itemSel);
+        var i = card ? cards.indexOf(card) : -1;
+        if (i < 0) { return; }
+        if (view.scrollLeft) { view.scrollLeft = 0; }
+        var x = getX();
+        var left = rels[i] - x;
+        var right = left + card.offsetWidth;
+        if (left >= -2 && right <= view.clientWidth + 2) { return; }
+        var tx = targetXFor(i);
+        if (Math.abs(tx - x) < 2) { return; }
+        slideToY(cardTargetY(i));
+      });
+
+      /* In-page anchors that point at a card in the pinned rail */
+      document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!a) { return; }
+        var id = a.getAttribute("href").slice(1);
+        var el = id ? document.getElementById(id) : null;
+        if (!el || !track.contains(el)) { return; }
+        if (isPinned()) {
+          e.preventDefault();
+          var card = el.closest(opts.itemSel);
+          var i = card ? cards.indexOf(card) : -1;
+          if (i < 0) { return; }
+          slideToY(cardTargetY(i));
+          if (window.history && history.replaceState) { history.replaceState(null, "", "#" + id); }
+        }
+      });
+
+      function jumpToHash() {
+        if (!isPinned() || !location.hash) { return; }
+        var el = document.getElementById(location.hash.slice(1));
+        if (!el || !track.contains(el)) { return; }
+        var card = el.closest(opts.itemSel);
+        var i = card ? cards.indexOf(card) : -1;
+        if (i >= 0) { jumpToY(cardTargetY(i)); }
+      }
+
+      /* Mouse drag-to-scroll for the native rails (touch uses native swiping) */
+      view.addEventListener("pointerdown", function (e) {
+        if (isPinned() || e.pointerType !== "mouse" || e.button !== 0 || travel <= 0) { return; }
+        drag = { id: e.pointerId, x: e.clientX, left: view.scrollLeft, moved: false };
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!drag || e.pointerId !== drag.id) { return; }
+        var dx = e.clientX - drag.x;
+        if (!drag.moved && Math.abs(dx) > 5) {
+          drag.moved = true;
+          view.classList.add("is-dragging");
+          try { view.setPointerCapture(drag.id); } catch (err) {}
+        }
+        if (drag.moved) {
+          e.preventDefault();
+          view.scrollLeft = drag.left - dx;
+        }
+      }, { passive: false });
+      function endDrag(e) {
+        if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) { return; }
+        var moved = drag.moved;
+        drag = null;
+        view.classList.remove("is-dragging");
+        if (moved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 80);
+        }
+      }
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+      view.addEventListener("click", function (e) {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+      }, true);
+      view.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+      function onResize() {
+        if (resizeRaf) { return; }
+        resizeRaf = raf(function () { resizeRaf = null; applyMode(); });
+      }
+      window.addEventListener("resize", onResize, { passive: true });
+      window.addEventListener("load", onResize);
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(onResize); }
+      if (pinMQ) { onMediaChange(pinMQ, applyMode); }
+
+      mode = pinMQ ? "pin" : "rail";
+      applyMode();
+      raf(function () { raf(jumpToHash); });
+
+      return { applyMode: applyMode, render: render };
     }
 
-    window.addEventListener("scroll", function () {
-      if (navTicking) { return; }
-      navTicking = true;
-      requestAnimationFrame(function () { updateOnScroll(); navTicking = false; });
-    }, { passive: true });
-    window.addEventListener("resize", updateOnScroll, { passive: true });
+    var svcRoot = $('[data-rail="services"]');
+    var galleryRoot = $('[data-rail="gallery"]');
+    if (svcRoot) {
+      initRail(svcRoot, { itemSel: ".svc-card", pin: true, pinClass: "svc-pinned", countMode: "progress", current: true, countMax: 5 });
+    }
+    if (galleryRoot) {
+      initRail(galleryRoot, { itemSel: ".g-slide", pin: false, pinClass: "", countMode: "nearest", current: false, countMax: 9 });
+    }
+
+    /* ---- Header / nav / progress first paint ---- */
     updateOnScroll();
 
     /* ---- Mobile menu dialog ---- */
@@ -1434,7 +2021,7 @@ html.dialog-open .mobile-bar{display:none}
     }
 
     /* ---- Gallery buttons ---- */
-    var gButtons = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+    var gButtons = $$(".g-item");
     function galleryItem(btn) {
       var img = btn.querySelector("img");
       return {
@@ -1451,7 +2038,7 @@ html.dialog-open .mobile-bar{display:none}
     });
 
     /* ---- FAQ: keep one answer open at a time ---- */
-    var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+    var faqItems = $$(".faq-item");
     faqItems.forEach(function (item) {
       item.addEventListener("toggle", function () {
         if (!item.open) { return; }

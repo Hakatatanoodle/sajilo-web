@@ -209,6 +209,16 @@ the shop's reviews” are shown.
   glow are the demo's own rendering (see §5).
 - **No booking system / contact form:** every action opens WhatsApp with a prefilled message or dials
   a phone number; no backend, no stored data, no cookies, no analytics.
+- **Motion is presentation only:** scroll reveals, word-split headings, the ticker marquee, stat
+  counters, photo parallax, the pinned services rail (≥1024×640 only) and the gallery filmstrip add
+  no facts or claims. `prefers-reduced-motion: reduce` and a no-JS browser get the full content
+  static; see `README.md` §Behaviour notes. The counters and the gallery/section counters are
+  decorative (`aria-hidden`) and always end on the real numbers (`1999`, `5.0`, `95`, `7`, `01 / 05`,
+  `01 / 09`).
+- **Older browsers:** the pinned services rail, drag-to-scroll and smooth rails rely on
+  `IntersectionObserver`, `overflow: clip`, pointer events and `scroll-snap` (current Chromium,
+  Firefox and Safari). If `IntersectionObserver` is missing everything is revealed immediately; if
+  the script throws, `html.js` is removed and the page falls back to its fully visible static state.
 - **Map:** OpenStreetMap embed (free, no key). On a very old browser the map may stay blank, but the
   pin chip, “Get directions” and “Open in Google Maps” links work regardless.
 - **Fonts:** Archivo Black + Barlow Condensed + Barlow from Google Fonts (the only third-party request
@@ -228,17 +238,26 @@ Scripts live in `leadgen/research/baba/qa/` and run against the local static pre
 
 - `test_interactions.py [base_url]` — link audit, noindex/heading/alt checks, image locality, five
   signboard tiles, JSON-LD, no-currency check, desktop hero first-screen geometry (signboard + doorway
-  fully visible at 1440×900), image loading, lightbox (9 photos, count, ArrowRight, next, prev wrap,
-  Esc, focus restore, backdrop close), FAQ, mobile 390×844 (sticky bar, menu button, CTA above fold,
-  signboard in first screen, no horizontal overflow, menu dialog open/lock/hidden bar/link scroll/Esc/
-  focus, lightbox swipe + close), no-JS fallback, console and network capture. Last run (31 Dec 2026):
-  all **60 checks pass** on the local static preview, the Porfolio production server (`next start`)
-  and the live Vercel URL; console clean (desktop + mobile); no HTTP ≥ 400.
+  fully visible at 1440×900), image loading (gallery filmstrip swept to load lazy slides), lightbox
+  (9 photos, count, ArrowRight, next, prev wrap, Esc, focus restore, backdrop close), FAQ; **motion
+  suite** at 1440×900 (hero entrance, split `h1` + 9 split headings, ticker marquee pause/resume +
+  44 px control, pre-reveal states, hero drift, counters `1999 / 5.0 / 95 / 7`, photo parallax,
+  visit reveals, pinned services rail travel/counts/arrows/off-screen focus, gallery filmstrip
+  arrows/drag/click, all 60 reveals + headings end visible, progress bar `0 → 0.5 → 1`, zero console
+  errors); **mobile 390×844** (sticky bar, menu button, CTA above fold, signboard in first screen,
+  no horizontal overflow, 44 px ticker control, services + gallery native swipe rails with working
+  arrows, menu dialog open/lock/hidden bar/link scroll/Esc/focus, lightbox swipe + close);
+  **reduced motion** 1280×900 (no pin, everything visible, static ticker, counters final, rail
+  arrows work, no console errors); **no-JS** (all content visible, static ticker, JS-only controls
+  hidden, both rails native scrollers, first FAQ open); console and network capture. Last run
+  (31 Dec 2026): all **102 checks pass** on the local static preview, the Porfolio production server
+  (`next start`) and the live Vercel URL; console clean (desktop + mobile); no HTTP ≥ 400.
 - `audit_overflow.py [base_url]` — zero horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280 and
   1440 px. Last run: clean at every width on the local preview, the Porfolio production server and
   the live URL.
 - `shots_review.py <width> <height> [prefix] [selectors…]` — section screenshots reviewed at 1440,
-  1024, 768, 390 and 320 px.
+  1366, 1280, 1024 (768 and 640 tall), 844×390, 768, 390 and 320 px; the pinned rail is captured at
+  0 / 50 / 100 % of its scroll track and the gallery at start and end.
 
 Notes: headless Chromium emits `GL Driver Message … GPU stall due to ReadPixels` warnings from WebGL
 init; they are filtered and are not page errors. The OSM map needs a moment after scrolling into view
