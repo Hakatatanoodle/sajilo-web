@@ -61,6 +61,11 @@ const DEMOS = [
     label: "THE ARM SALON — Hetauda",
     from: join(parentDir, "the-arm-salon"),
   },
+  {
+    slug: "baba-trekking",
+    label: "Baba Trekking Shop and Bike Rental — Pokhara",
+    from: join(parentDir, "baba-trekking"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");

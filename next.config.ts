@@ -117,6 +117,14 @@ const nextConfig: NextConfig = {
         source: "/demos/the-arm-salon/",
         destination: "/demos/the-arm-salon/index.html",
       },
+      {
+        source: "/demos/baba-trekking",
+        destination: "/demos/baba-trekking/index.html",
+      },
+      {
+        source: "/demos/baba-trekking/",
+        destination: "/demos/baba-trekking/index.html",
+      },
     ];
   },
   async headers() {
