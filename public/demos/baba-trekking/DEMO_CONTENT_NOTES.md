@@ -232,13 +232,18 @@ Scripts live in `leadgen/research/baba/qa/` and run against the local static pre
   Esc, focus restore, backdrop close), FAQ, mobile 390×844 (sticky bar, menu button, CTA above fold,
   signboard in first screen, no horizontal overflow, menu dialog open/lock/hidden bar/link scroll/Esc/
   focus, lightbox swipe + close), no-JS fallback, console and network capture. Last run (31 Dec 2026):
-  all **60 checks pass**; console clean (desktop + mobile); no HTTP ≥ 400.
+  all **60 checks pass** on the local static preview, the Porfolio production server (`next start`)
+  and the live Vercel URL; console clean (desktop + mobile); no HTTP ≥ 400.
 - `audit_overflow.py [base_url]` — zero horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280 and
-  1440 px. Last run: clean at every width.
+  1440 px. Last run: clean at every width on the local preview, the Porfolio production server and
+  the live URL.
 - `shots_review.py <width> <height> [prefix] [selectors…]` — section screenshots reviewed at 1440,
   1024, 768, 390 and 320 px.
 
 Notes: headless Chromium emits `GL Driver Message … GPU stall due to ReadPixels` warnings from WebGL
 init; they are filtered and are not page errors. The OSM map needs a moment after scrolling into view
-to paint tiles; the embed, pin, controls and attribution load. Screenshots and the static preview
+to paint tiles; the embed, pin, controls and attribution load. Live response confirmed
+`X-Robots-Tag: noindex, nofollow`, the `/demos/:path*` CSP (Google Fonts + OpenStreetMap frame
+allowed, self-hosted images/scripts), a 308 redirect from `/demos/baba-trekking/` to
+`/demos/baba-trekking`, and `img/og-cover.jpg` returning 200. Screenshots and the static preview
 server are scratch artefacts and are not committed.

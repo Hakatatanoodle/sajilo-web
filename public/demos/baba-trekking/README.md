@@ -125,7 +125,8 @@ leadgen/.venv/bin/python leadgen/research/baba/build_og_cover.py
 
 ## QA snapshot (31 Dec 2026)
 
-Run against the local static preview (`leadgen/.venv/bin/python leadgen/research/baba/qa/...`):
+Run against the local static preview, the Porfolio production server (`next start`, port 3100) and
+the live Vercel URL (`leadgen/.venv/bin/python leadgen/research/baba/qa/...`):
 
 - `test_interactions.py` — **60 checks pass**: 15 WhatsApp links (verified number + prefilled text,
   no raw `&amp;`), 9 `tel:` links (only the two signboard numbers), 4 external links
@@ -143,6 +144,11 @@ Run against the local static preview (`leadgen/.venv/bin/python leadgen/research
 - `shots_review.py` — section screenshots reviewed at 1440, 1024, 768, 390 and 320 px.
 - Map: the OSM embed frame, pin, zoom controls and attribution load once scrolled into view; the
   “Open in Google Maps” link and “Get directions” button work regardless.
+- Live: `https://sajiloweb.vercel.app/demos/baba-trekking` returns 200 with
+  `X-Robots-Tag: noindex, nofollow` and the `/demos/:path*` CSP (Google Fonts + OpenStreetMap frame
+  allowed, self-hosted images/scripts); `/demos/baba-trekking/` 308-redirects to it and
+  `img/og-cover.jpg` returns 200. The 60 interaction checks and the 8-width overflow audit pass on the
+  live URL.
 
 ## Before this becomes the shop's live site
 
