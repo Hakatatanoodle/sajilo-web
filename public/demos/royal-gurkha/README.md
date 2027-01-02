@@ -1,6 +1,8 @@
 # Royal Gurkha Branded Clothing Hub — SajiloWeb Demo
 
-A free concept demo page for Royal Gurkha Branded Clothing Hub (Ghorahi, Dang), built with the `design-taste-frontend` tasteskill (2.5.1) and passed through its finish gate.
+A free concept demo page for Royal Gurkha Branded Clothing Hub (Ghorahi, Dang).
+
+> **January 2027 redesign.** The page was rebuilt as a single self-contained file (inline CSS + JS, no template kit) in the same design language as the Senses Spa demo: dark warm palette with the Royal Gurkha red, Gloock + Instrument Sans, sticky hero window reveal, arch photos, marquee ticker, scroll-scrubbed "step inside" walkthrough, interactive price list with WhatsApp deep links, order composer, lightbox and a mobile action bar. Same photographs and the same content rules (every price tagged to its post, hours and prices marked `[data-assumed]`). The unused taste-skill kit copy was removed from `assets/` (~38 MB).
 
 **Live:** `sajiloweb.vercel.app/demos/royal-gurkha/` (noindex)
 **Demo URL (local):** `royal-gurkha/index.html`
@@ -19,12 +21,11 @@ Every photograph on the page is the shop’s own, taken from its public Google M
 
 | File | What it is |
 |---|---|
-| `index.html` | One-page demo: hero, Visit, Prices, Inside, footer with close word |
-| `img/` | 27 WebP exports (the shop’s own photographs, clean crops) |
-| `favicon.png` / `favicon-32.png` | Icons from the shop’s own kukri avatar |
+| `index.html` | One-page demo (self-contained: inline CSS + JS): hero, About, Prices, ticker, Sherpa spotlight, Inside walkthrough, Gallery, Order, Visit, footer |
+| `img/` | 27 WebP exports (the shop's own photographs, clean crops) |
+| `favicon.png` / `favicon-32.png` | Icons from the shop's own kukri avatar |
 | `share.jpg` | 1200×630 social card from the hero storefront |
-| `assets/` | Unmodified kit copy (`system.css`, `ui/cards.css`, `motion/…`, `backgrounds/…`, `layout/…`, `icons/…`, `system.js`, `motion.js`, `layout.js`, `backgrounds.js`, `moments/*`) |
-| `.taste-skill/` | Armed gate: `build.json`, `history.json`, `waivers.json`, `gate/` |
+| `assets/` | removed in the January 2027 redesign — the page no longer uses the taste-skill kit |
 
 ---
 
