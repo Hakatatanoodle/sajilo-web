@@ -71,6 +71,11 @@ const DEMOS = [
     label: "Royal Gurkha Branded Clothing Hub — Ghorahi, Dang",
     from: join(repoRoot, "royal-gurkha"),
   },
+  {
+    slug: "baba-ko-dhaba",
+    label: "Baba Ko Dhaba — Hotel, Janakpur",
+    from: join(repoRoot, "baba-ko-dhaba"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");

@@ -39,6 +39,7 @@ paths resolve against `/demos/` and 404, leaving an unstyled HTML page.
 | `the-arm-salon/` | `../../the-arm-salon/` | `/demos/the-arm-salon/` (outreach concept demo, not linked from the main site) |
 | `baba-trekking/` | `../../baba-trekking/` | `/demos/baba-trekking/` (outreach concept demo, not linked from the main site) |
 | `royal-gurkha/` | `royal-gurkha/` (in repo) | `/demos/royal-gurkha/` (outreach concept demo, not linked from the main site) |
+| `baba-ko-dhaba/` | `baba-ko-dhaba/` (in repo) | `/demos/baba-ko-dhaba/` (client demo, not linked from the main site) |
 
 Adding a future demo = put its files in `public/demos/<slug>/`, add the
 source to `scripts/sync-demos.mjs`, and set `demoUrl` on the project in
