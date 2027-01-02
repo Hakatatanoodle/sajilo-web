@@ -52,7 +52,9 @@ const demoCsp = [
   "img-src 'self' data: blob: https://images.unsplash.com",
   "connect-src 'self'",
   "worker-src 'self' blob:",
-  "frame-src 'self' https://www.openstreetmap.org",
+  // openstreetmap.org: senses-spa's map. maps.google.com / www.google.com:
+  // baba-ko-dhaba's Google Maps location embed.
+  "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -132,6 +134,14 @@ const nextConfig: NextConfig = {
       {
         source: "/demos/royal-gurkha/",
         destination: "/demos/royal-gurkha/index.html",
+      },
+      {
+        source: "/demos/baba-ko-dhaba",
+        destination: "/demos/baba-ko-dhaba/index.html",
+      },
+      {
+        source: "/demos/baba-ko-dhaba/",
+        destination: "/demos/baba-ko-dhaba/index.html",
       },
     ];
   },
