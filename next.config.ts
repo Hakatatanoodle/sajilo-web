@@ -125,6 +125,14 @@ const nextConfig: NextConfig = {
         source: "/demos/baba-trekking/",
         destination: "/demos/baba-trekking/index.html",
       },
+      {
+        source: "/demos/royal-gurkha",
+        destination: "/demos/royal-gurkha/index.html",
+      },
+      {
+        source: "/demos/royal-gurkha/",
+        destination: "/demos/royal-gurkha/index.html",
+      },
     ];
   },
   async headers() {

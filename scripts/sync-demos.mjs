@@ -66,6 +66,11 @@ const DEMOS = [
     label: "Baba Trekking Shop and Bike Rental — Pokhara",
     from: join(parentDir, "baba-trekking"),
   },
+  {
+    slug: "royal-gurkha",
+    label: "Royal Gurkha Branded Clothing Hub — Ghorahi, Dang",
+    from: join(repoRoot, "royal-gurkha"),
+  },
 ];
 
 console.log("Syncing demo websites into public/demos/ …\n");
