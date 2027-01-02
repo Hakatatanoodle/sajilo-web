@@ -1,324 +1,602 @@
 <!doctype html>
-<html lang="en" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Royal Gurkha: clothing, shoes and bags in Ghorahi, Dang</title>
 <meta name="description" content="Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg in Ghorahi. Message the shop on WhatsApp to order or ask about sizes and stock.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#161311">
+<link rel="canonical" href="https://sajiloweb.vercel.app/demos/royal-gurkha">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Royal Gurkha: clothing, shoes and bags in Ghorahi, Dang">
-<meta property="og:description" content="Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg in Ghorahi. Message the shop on WhatsApp to order or ask about sizes and stock.">
-<meta property="og:image" content="/demos/royal-gurkha/share.jpg">
+<meta property="og:site_name" content="Royal Gurkha">
+<meta property="og:title" content="Royal Gurkha — clothing, shoes and bags in Ghorahi, Dang">
+<meta property="og:description" content="Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg. Message the shop on WhatsApp to order or ask about sizes and stock.">
+<meta property="og:url" content="https://sajiloweb.vercel.app/demos/royal-gurkha">
+<meta property="og:image" content="https://sajiloweb.vercel.app/demos/royal-gurkha/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Royal Gurkha: clothing, shoes and bags in Ghorahi, Dang">
-<meta name="twitter:description" content="Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg in Ghorahi. Message the shop on WhatsApp to order or ask about sizes and stock.">
-<meta name="twitter:image" content="/demos/royal-gurkha/share.jpg">
+<meta name="twitter:title" content="Royal Gurkha — clothing, shoes and bags in Ghorahi, Dang">
+<meta name="twitter:description" content="Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg. Message the shop on WhatsApp.">
+<meta name="twitter:image" content="https://sajiloweb.vercel.app/demos/royal-gurkha/share.jpg">
 <link rel="icon" href="/demos/royal-gurkha/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/demos/royal-gurkha/favicon.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="/demos/royal-gurkha/favicon.png">
-<meta name="theme-color" content="#f7f4ec">
-<meta name="robots" content="noindex">
-<!-- canonical: add <link rel="canonical"> here once the shop's domain is confirmed -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="place">
-<meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/system.css">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/ui/cards.css">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/motion/motion.css">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/layout/layout.css">
-<link rel="stylesheet" href="/demos/royal-gurkha/assets/icons/icon.css">
+<link rel="preload" as="image" href="/demos/royal-gurkha/img/storefront-night-1440.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="/demos/royal-gurkha/img/storefront-night-720.webp" media="(max-width:860px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"Royal Gurkha Branded Clothing Hub","description":"Clothing, shoes and bags in Ghorahi, Dang.","address":{"@type":"PostalAddress","streetAddress":"Sahid Umesh Marg","addressLocality":"Ghorahi-15","addressRegion":"Dang","addressCountry":"NP"}}
 </script>
 <style>
-:root {
-  --p-bg: #f7f4ec; --p-surface: #eae7e0; --p-ink: #171615; --p-muted: #63615d;
-  --p-accent: #c81e1e; --p-accent-ink: #f7f4ec; --p-action: #c81e1e; --p-action-ink: #f7f4ec;
-  --p-inv-bg: #171615; --p-inv-surface: #242221; --p-inv-ink: #f7f4ec; --p-inv-muted: #999792;
-  --p-inv-accent: #c81e1e; --p-inv-accent-ink: #f7f4ec; --p-inv-action: #c81e1e; --p-inv-action-ink: #f7f4ec;
-  --font-display: "Instrument Sans", system-ui, sans-serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-}
-/* price rows: the source line sits under the item name at body size */
-.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); line-height: 1.5; }
+:root{--bg:#161311;--tx:#f3ecdd;--mut:#b9ab93;--acc:#f04431;--red:#c81e1e;--red-deep:#b3261a;--ink:#1c1610;--cream:#f3ecdd}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,q,.f,.tick span{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02}
+h1{font-size:clamp(52px,9.5vw,150px);letter-spacing:-.02em}
+h2{font-size:clamp(40px,6vw,92px);margin-bottom:28px}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-70px;z-index:20;background:var(--tx);color:var(--ink);padding:10px 18px;border-radius:99px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.pad{padding:clamp(80px,12vw,170px) 6vw}
+.btn,button{font:600 15px 'Instrument Sans',sans-serif;border:1px solid #f3ecdd55;background:none;color:inherit;border-radius:99px;min-height:48px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.go,button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.eyebrow{font:600 12px 'Instrument Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
 
-/* hero: the shopfront crop on both sizes */
-.hero--place { --ly-pos: 50% 52%; --ly-pos-phone: 50% 45%; }
-@media (max-width: 1023px) {
-  .hero--place > img.hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos)); }
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;gap:28px;align-items:center;padding:14px 5vw;background:linear-gradient(#161311ee,#16131100)}
+header.solid{background:var(--bg)}
+header .f{font-size:26px;margin-right:auto;text-decoration:none}
+header nav{display:flex;gap:24px}
+header nav a{text-decoration:none;font-size:15px}
+header .btn{padding:10px 22px}
+
+/* hero: a shop-window that opens as you scroll */
+.hero{height:230svh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.win{position:absolute;inset:0;--q:calc(1 - var(--p,0));clip-path:inset(calc(var(--top,360px) * var(--q)) calc(31% * var(--q)) 0 round calc(19vw * var(--q)) calc(19vw * var(--q)) 0 0)}
+.win picture{display:block;width:100%;height:100%}
+.win img{scale:calc(1.25 - var(--p,0)*.25);translate:calc(var(--q)*-14%) calc(var(--q)*var(--top,360px))}
+.win:after{content:"";position:absolute;inset:0;background:linear-gradient(#16131100 40%,#161311d9);opacity:var(--p,0)}
+.title{position:absolute;top:max(100px,13svh);inset-inline:5vw;text-align:center;opacity:calc(1 - var(--p,0)*2.5);translate:0 calc(var(--p,0)*-90px)}
+.title p{margin-top:14px;color:var(--tx);font-size:18px;text-shadow:0 1px 16px #161311cc}
+.title .line{margin-top:14px;color:var(--acc);font-size:14px;font-weight:600;letter-spacing:.04em}
+h1{font-size:min(7.3vw,14svh);line-height:1.08}
+.after{position:absolute;bottom:13svh;left:6vw;right:6vw;opacity:calc(var(--p,0)*3 - 2)}
+.after h2{max-width:16ch}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(24px,4vw,60px) 6vw clamp(70px,9vw,130px)}
+.about .arch{width:min(100%,420px);aspect-ratio:4/5;justify-self:center;border-radius:999px 999px 18px 18px;overflow:hidden;outline:1px solid #f0443166;outline-offset:14px}
+.about h2,.trek h2{font-size:clamp(38px,5vw,78px);color:var(--tx);margin-bottom:22px}
+.about p,.trek p{color:var(--mut);max-width:50ch;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:28px}
+.why{list-style:none;padding:0;margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid #f3ecdd1f;padding-top:30px}
+.why li{font-size:15px;color:var(--mut);line-height:1.45}
+.why b{display:block;font:400 24px Gloock,Georgia,serif;color:var(--acc);margin-bottom:6px}
+
+/* price list */
+.prices{background:var(--cream);color:var(--ink);border-radius:50vw 50vw 0 0/120px 120px 0 0}
+.prices h2{color:var(--ink)}
+.prices .eyebrow{color:#a8251b}
+.prices .btn{border-color:#1c161044}
+.prices .btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start}
+#list button{display:flex;width:100%;justify-content:space-between;gap:16px;text-align:left;border:0;border-bottom:1px solid #1c161026;border-radius:0;padding:20px 4px;font:clamp(22px,2.4vw,34px) Gloock,serif;transition:padding .35s}
+#list button:hover,#list button[aria-pressed=true]{padding-left:22px;border-radius:12px}
+#list small{font:14px 'Instrument Sans',sans-serif;align-self:center;white-space:nowrap}
+.ticket{position:sticky;top:90px;background:var(--bg);color:var(--tx);border-radius:240px 240px 24px 24px;overflow:hidden;box-shadow:0 40px 80px -30px #16131199}
+.ticket .ph{aspect-ratio:4/3.4}
+.ticket div.in{padding:26px;display:grid;gap:14px}
+.ticket h3{font-size:34px}
+.ticket .src{font-size:13px;color:var(--mut)}
+.ticket .btn{border-color:#f3ecdd44}
+.ticket .row{display:flex;gap:8px;flex-wrap:wrap}
+#price{font-size:52px;color:var(--acc)}
+.src-note{font-size:15px;margin-top:32px;max-width:70ch}
+.src-note b{font-weight:600}
+
+/* ticker */
+.ticker{padding:clamp(40px,6vw,72px) 0;background:var(--bg);overflow:clip;border-top:1px solid #f3ecdd14}
+.tick{display:flex;width:max-content;margin-left:-12vw;font-size:clamp(30px,4vw,58px);line-height:1.3;color:var(--tx);white-space:nowrap;will-change:transform}
+.tick span{display:block}
+.tick span:after{content:"/";color:var(--acc);padding:0 .32em;font-style:italic}
+.tick+.tick{margin-top:2px}
+
+/* winter spotlight */
+.trek{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(20px,4vw,44px) 6vw clamp(70px,9vw,120px)}
+.trek .arch{width:min(100%,400px);aspect-ratio:5/6;justify-self:center;border-radius:999px 999px 18px 18px;overflow:hidden;outline:1px solid #f0443166;outline-offset:14px}
+
+/* walk-through */
+.walk{height:360vh}
+.walk .stick{display:flex;flex-direction:column;justify-content:center;gap:18px;padding-top:76px}
+.walk h2{padding:0 6vw;margin:0;font-size:min(5vw,9svh)}
+#track{display:flex;gap:4vw;padding:0 6vw;width:max-content;align-items:flex-end;will-change:transform}
+figure{width:min(76vw,46vh)}
+figure div{height:52svh;border-radius:999px 999px 14px 14px;overflow:hidden}
+figcaption{padding-top:14px;font:24px Gloock,serif}
+figure:nth-child(even){width:min(82vw,80vh)}
+figure:nth-child(even) div{border-radius:14px;height:48svh}
+
+/* gallery */
+.gallery{padding:clamp(20px,3vw,40px) 6vw clamp(80px,11vw,150px)}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:34px;flex-wrap:wrap}
+.gal-head h2{color:var(--tx);margin-bottom:0}
+.gal-head p{color:var(--mut);max-width:38ch}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--tx);background:#24150d}
+.tile img{object-position:center;transition:transform .8s ease}
+.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;inset:auto 0 0;padding:44px 16px 12px;font-size:13px;background:linear-gradient(#0000,#161311cc);opacity:0;transition:opacity .3s}
+.tile:hover span,.tile:focus-visible span{opacity:1}
+.gallery .cta{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.gallery .cta p{max-width:44ch;color:var(--mut)}
+
+/* order band */
+.order{background:var(--red-deep)}
+.order h2{color:var(--tx);margin-bottom:14px}
+.order .eyebrow{color:#f3ecddcc}
+.order .lead{max-width:52ch;color:#f3ecddcc;margin-bottom:28px;font-size:18px}
+.order .actions{margin-top:0}
+.order .btn.go{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+
+/* visit + composer */
+.visit{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:start}
+.visit h2{color:var(--tx);margin-bottom:16px}
+.visit .info p{color:var(--tx);margin-bottom:8px}
+#open{color:var(--acc);font-weight:600;margin-bottom:14px}
+.composer{background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,38px);display:grid;gap:10px}
+.composer h3{font-size:clamp(30px,3vw,40px);color:var(--ink)}
+.composer .sub{font-size:15px;color:#5f5342;margin-bottom:6px}
+.composer label{font-weight:600;font-size:13px;margin-top:4px}
+.composer input,.composer textarea{font:16px 'Instrument Sans',sans-serif;width:100%;min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #1c161040;background:#fffdf8;color:var(--ink)}
+.composer textarea{border-radius:20px;resize:vertical;min-height:84px}
+.composer .btn{width:100%;margin-top:6px}
+.composer .note{font-size:13px;color:#5f5342;line-height:1.5}
+.composer .note a{color:#a8251b;font-weight:600}
+
+/* footer */
+footer{position:relative;isolation:isolate;overflow:hidden;padding:90px 6vw calc(130px + env(safe-area-inset-bottom));text-align:center;background:var(--bg)}
+.foot-bg{position:absolute;inset:0;z-index:-2}
+footer:before{content:"";position:absolute;inset:0;z-index:-1;background:#161311cc}
+footer .f{font-size:min(11vw,150px);line-height:.92}
+footer p{margin-top:4px;color:var(--tx)}
+footer .foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin:26px 0 10px}
+footer .foot-nav a{text-decoration:none;font-size:15px}
+footer .foot-nav a:hover{text-decoration:underline}
+footer .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin:8px 0 18px;font-size:15px}
+footer .foot-links a{color:var(--acc);text-decoration:none;font-weight:600}
+footer .legal{font-size:13px;color:#f3ecddcc;margin-top:14px}
+
+/* lightbox */
+dialog{margin:auto;border:0;padding:0;max-width:96vw;background:none;color:var(--tx)}
+dialog::backdrop{background:#161311e0}
+.dlg-in{background:var(--bg);border-radius:20px;overflow:hidden;max-width:min(94vw,980px);box-shadow:0 30px 80px #000a}
+.dlg-in img{width:auto;height:auto;max-width:100%;max-height:78svh;object-fit:contain;margin:0 auto;background:var(--bg)}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px}
+.dlg-cap{font-size:14px;color:var(--mut)}
+.dlg-bar button{min-height:40px;padding:8px 18px;border-color:#f3ecdd44}
+
+/* JS-ready state: html.js is added only once the script has initialised, so a script error falls back to the readable static layout */
+.js-only{display:none}
+html.js .js-only{display:block}
+html.js .nomenu{display:none}
+html.js .rv{opacity:0;translate:0 40px;transition:opacity .9s,translate .9s cubic-bezier(.2,.8,.2,1)}
+html.js .rv.in{opacity:1;translate:none}
+#bar{display:none}
+
+/* responsive */
+@media(max-width:860px){
+  header nav{display:none}
+  .about,.trek,.split,.visit{grid-template-columns:minmax(0,1fr)}
+  .about{padding-top:12px}
+  .about .arch{width:min(78vw,340px)}
+  .trek .arch{width:min(70vw,300px)}
+  .why{grid-template-columns:1fr 1fr}
+  .ticket{position:static}
+  .gal-head{align-items:flex-start}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  h1{font-size:clamp(42px,13vw,80px)}
+  .walk h2{font-size:38px}
+  .title p{font-size:16px}
+  .win{clip-path:inset(calc(var(--top,360px) * var(--q)) calc(8% * var(--q)) 0 round calc(42vw * var(--q)) calc(42vw * var(--q)) 0 0)}
+  .win img{translate:0 calc(var(--q)*(var(--top,360px) - 150px))}
+  #bar{display:flex;gap:8px;position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));z-index:9}
+  #bar a{flex:1;background:#161311ee;color:var(--tx)}
+  #bar a.go{background:var(--red);color:#fff;flex:2}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 }
 
-/* nav-cards: 4:3 photographs, square corners, nothing over them */
-.nav .menu-card .panel { --p-h: 0px; --p-r: 0px; aspect-ratio: 4 / 3; }
-
-/* head rows: on desktop and tablet the h2 and the side note sit on the .grid's own column lines,
-   the note and link share the h2's baseline */
-@media (min-width: 640px) {
-  main .section-head--split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
-  main .section-head--split > div:first-child { grid-column: 1 / span 6; }
-  main .section-head--split > .head-side { grid-column: 7 / -1; }
+/* static mode: reduced motion OR JavaScript off — everything readable, no scroll choreography */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .rv{opacity:1;translate:none;transition:none}
+  .hero{height:auto}
+  .hero .stick{position:relative;height:100svh;min-height:660px;overflow:hidden}
+  .hero .win{clip-path:none !important}
+  .win img{scale:1 !important;translate:0 0 !important;object-position:center}
+  .win:after{opacity:1 !important;background:linear-gradient(#161311cc 0%,#16131100 32%,#161311e6 100%)}
+  .title{position:absolute !important;top:max(100px,13svh) !important;opacity:1 !important;translate:none !important}
+  .after{position:absolute !important;bottom:12svh !important;left:6vw;right:6vw;opacity:1 !important;translate:none !important}
+  .walk{height:auto !important;padding:80px 0}
+  .walk .stick{position:static !important;height:auto !important;display:block;padding-top:0}
+  #track{width:auto;overflow-x:auto;margin-top:18px;will-change:auto;transform:none !important}
+  figure{flex:none}
+  .tick{margin:0 !important;width:auto;flex-wrap:wrap;white-space:normal;padding:0 6vw;font-size:clamp(24px,4vw,42px);will-change:auto;transform:none !important}
+  .tick [aria-hidden]{display:none}
 }
-.section-head--split > div.head-side { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; max-width: none; }
-.section-head--split > .head-side p { margin: 0; font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: 42ch; }
-
-/* offer: two price groups on the left, the tall 4:5 photograph on the right half; a small square
-   photograph closes the second group's column */
-.price-group { display: grid; gap: 12px; align-content: start; }
-.price-group--b { grid-template-rows: auto auto 1fr; align-content: stretch; }
-.price-photo--tall { --pl-r: .8; --pl-head: 88px; }
-.price-photo--small { align-self: end; justify-self: start; width: 100%; }
-@media (min-width: 1024px) {
-  #prices .grid > * { align-self: stretch; }
-  #prices .price-group--a { grid-column: 1 / span 3; }
-  #prices .price-group--b { grid-column: 4 / span 3; }
-  #prices .price-photo--tall { grid-column: 7 / span 6; }
-  /* the 1:1 boot picture only joins the second group while the screen is tall enough for it to fit the grid's
-     single row under the tall photograph; on shorter laptops the row is the two groups and the tall photograph */
-  #prices .price-photo--small { display: none; }
-}
-/* 1024-1279: the two groups and the photograph each take four columns, so the price rows stay on one line */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #prices .price-group--a { grid-column: 1 / span 4; }
-  #prices .price-group--b { grid-column: 5 / span 4; }
-  #prices .price-photo--tall { grid-column: 9 / span 4; }
-}
-@media (min-width: 1024px) and (min-height: 860px) {
-  /* two of the group's three columns: it starts on the group's first column line and ends on a grid line */
-  #prices .price-photo--small { display: block; width: calc((100% - 2 * var(--gutter)) * 2 / 3 + var(--gutter)); }
-}
-/* the moment must not collapse the .pl-photo sizing (moment.css sets width/height on its host img) */
-.pl-photo[data-moment="picture-develops"] > img {
-  width: auto; max-width: 100%; aspect-ratio: var(--pl-r, 1.3333);
-  height: min(calc(100cqw / var(--pl-r, 1.3333)), var(--pl-cap, calc(var(--pl-room) - var(--pl-head, 0px))));
-}
-@media (max-width: 1023px) {
-  .pl-photo[data-moment="picture-develops"] > img { width: 100%; height: auto; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  #prices .rows > li { padding-block: 12px; }
-  #prices .rows > li:first-child { padding-top: 0; }
-  #prices .price-group--a { grid-column: 1 / span 6; grid-row: 1; }
-  #prices .price-group--b { grid-column: 1 / span 6; grid-row: 2; }
-  #prices .price-photo--tall { grid-column: 7 / span 6; grid-row: 1 / span 2; align-self: start; }
-  #prices .price-photo--small { width: 150px; }
-  #visit .wrap.grid { row-gap: 32px; }
-  #visit .pl-photo > img { aspect-ratio: 4 / 3; }
-}
-@media (max-width: 639px) {
-  /* the head row on a phone: the note and its link sit on one line, so the link stays clear of the fixed action bar */
-  main .section-head--split > .head-side { flex-wrap: nowrap; gap: var(--s-3); align-items: center; }
-  main .section-head--split > .head-side p { flex: 1 1 auto; }
-  #prices { --hm: 2; }
-  #prices .rows > li { padding-block: 8px; }
-  #prices .rows > li:first-child { padding-top: 0; }
-  #prices .price-photo--small { width: 100%; }
-  #prices .price-photo--tall { --pl-r: .9; }
-  #visit .wrap.grid { row-gap: 28px; }
-  #visit .visit { gap: 12px; }
-  #visit .visit__cols { row-gap: 12px; }
-  #visit .visit__rows > li { padding-block: 4px; }
-  #visit .pl-photo > img { aspect-ratio: 3 / 2; }
-}
-
-/* the place wall: square photographs edge to edge, 4 x 2 on desktop */
-#shop .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
-#shop .wall img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  #shop { --h: 2; }
-  #shop .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  #shop .wall img { grid-column: span 6; aspect-ratio: 7 / 8; }
-}
-@media (max-width: 639px) {
-  #shop { --hm: 2; }
-  #shop .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #shop .wall img { aspect-ratio: 3 / 5; }
-}
-
-/* the close word: one line, fitted to the wrap it runs across (Instrument Sans sets the name at 7.19em) */
-.closing__cta.close--word { container-type: inline-size; }
-.close__word { font-size: calc(100cqw / 7.3); line-height: 1; }
-@media (max-width: 639px) {
-  .closing__cta { gap: var(--s-5); }
-}
+html:not(.js) .hero{height:auto}
+html:not(.js) .hero .stick{position:relative;height:100svh;min-height:660px;overflow:hidden}
+html:not(.js) .hero .win{clip-path:none !important}
+html:not(.js) .win img{scale:1 !important;translate:0 0 !important;object-position:center}
+html:not(.js) .win:after{opacity:1 !important;background:linear-gradient(#161311cc 0%,#16131100 32%,#161311e6 100%)}
+html:not(.js) .title{position:absolute !important;top:max(100px,13svh) !important;opacity:1 !important;translate:none !important}
+html:not(.js) .after{position:absolute !important;bottom:12svh !important;left:6vw;right:6vw;opacity:1 !important;translate:none !important}
+html:not(.js) .walk{height:auto !important;padding:80px 0}
+html:not(.js) .walk .stick{position:static !important;height:auto !important;display:block;padding-top:0}
+html:not(.js) #track{width:auto;overflow-x:auto;margin-top:18px;will-change:auto;transform:none !important}
+html:not(.js) figure{flex:none}
+html:not(.js) .tick{margin:0 !important;width:auto;flex-wrap:wrap;white-space:normal;padding:0 6vw;font-size:clamp(24px,4vw,42px);will-change:auto;transform:none !important}
+html:not(.js) .tick [aria-hidden]{display:none}
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/demos/royal-gurkha/assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/demos/royal-gurkha/assets/moments/moments.js">
-<link rel="modulepreload" href="/demos/royal-gurkha/assets/moments/lib.js">
-<link rel="modulepreload" href="/demos/royal-gurkha/assets/moments/picture-develops/moment.js">
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Royal Gurkha</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#prices">Prices <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <a class="menu-card span-4" href="#shop">
-              <div class="panel"><img class="frame__img" src="/demos/royal-gurkha/img/panel-jackets-608.webp" width="608" height="456" alt="Silver windbreaker worn on the shop floor" data-source="client" data-subject="silver windbreaker"></div>
-              <span class="t-card">Jackets</span>
-              <span class="t-small muted">Windbreakers, puffer jackets and sherpa liners</span>
-            </a>
-            <a class="menu-card span-4" href="#shop">
-              <div class="panel"><img class="frame__img" src="/demos/royal-gurkha/img/panel-bags-608.webp" width="608" height="456" alt="Black crossbody bag worn at the hip" data-source="client" data-subject="black crossbody bag"></div>
-              <span class="t-card">Bags</span>
-              <span class="t-small muted">Crossbody bags, duffels and backpacks in store</span>
-            </a>
-            <a class="menu-card span-4" href="#shop">
-              <div class="panel"><img class="frame__img" src="/demos/royal-gurkha/img/panel-tees-608.webp" width="608" height="456" alt="Red Royal Gurkha logo tee held up" data-source="client" data-subject="red logo tee"></div>
-              <span class="t-card">Tees</span>
-              <span class="t-small muted">Printed tees, sweatshirts and hooded tops</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#shop">Inside</a></div>
-      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/9779808232113">Order on WhatsApp</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <a class="f" href="#top">Royal Gurkha</a>
+  <nav aria-label="Main">
+    <a href="#prices">Prices</a>
+    <a href="#inside">Inside</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order</a>
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="/demos/royal-gurkha/img/storefront-night-1440.webp" srcset="/demos/royal-gurkha/img/storefront-night-720.webp 720w, /demos/royal-gurkha/img/storefront-night-1440.webp 1440w" sizes="(max-width: 1023px) 100vw, 1440px" width="1440" height="1920" alt="Royal Gurkha storefront at night under the Gurkha Clothing Hub sign, jackets and tracksuits visible in the lit windows" data-source="client" data-subject="storefront at night" fetchpriority="high">
-    <div class="wrap"><div class="hero-text"><div class="hero__text">
-      <h1 id="hero-h">Clothing, shoes and bags in Ghorahi</h1>
-      <p class="hero__lead">Branded jackets, jeans, sneakers and bags on Sahid Umesh Marg, Ghorahi-15.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/9779808232113">Order on WhatsApp</a></div>
-    </div></div></div>
+  <section class="hero">
+    <div class="stick">
+      <div class="win">
+        <picture>
+          <source media="(max-width:860px)" srcset="/demos/royal-gurkha/img/storefront-night-720.webp">
+          <img src="/demos/royal-gurkha/img/storefront-night-1440.webp" width="1440" height="1920" fetchpriority="high" decoding="async" alt="Royal Gurkha storefront at night under the Gurkha Clothing Hub sign, jackets and tracksuits visible in the lit windows">
+        </picture>
+      </div>
+      <div class="title">
+        <h1>Put on something proper.</h1>
+        <p>Branded clothing, shoes and bags — Sahid Umesh Marg, Ghorahi-15, Dang</p>
+        <p class="line">Delivery across Nepal · arranged on WhatsApp</p>
+      </div>
+      <div class="after">
+        <h2>Walk in. Walk out warmer.</h2>
+        <p>Jackets, denim, sneakers and bags — order on WhatsApp</p>
+      </div>
+    </div>
   </section>
 
-  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
-    <div class="wrap grid grid--top">
-      <div class="visit visit--card span-6">
-        <div class="visit__head"><p class="t-label muted" id="visit-h">Visit</p></div>
-        <div class="visit__cols">
-          <div class="visit__col stack-4">
-            <address class="visit__address">Sahid Umesh Marg<br>Ghorahi-15, Dang</address>
-            <a class="link" href="https://www.openstreetmap.org/search?query=Sahid%20Umesh%20Marg%2C%20Ghorahi-15%2C%20Dang">Get directions</a>
+  <section class="about" id="about">
+    <div class="arch rv">
+      <img src="/demos/royal-gurkha/img/storefront-sign-1080.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="Closer view of the Royal Gurkha signboard with the sign row of sportswear brands above the shop door">
+    </div>
+    <div class="rv">
+      <p class="eyebrow">The branded clothing hub of Ghorahi-15</p>
+      <h2>One shop for the whole wardrobe.</h2>
+      <p>Royal Gurkha Branded Clothing Hub sits on Sahid Umesh Marg in Ghorahi-15, Dang — jackets, jeans, sneakers, bags and the winter layers to go with them, on the shelves below the Jyoti Bikash Bank sign. See something you like? Message the shop on WhatsApp to order, and delivery is arranged across Nepal.</p>
+      <div class="actions">
+        <a class="btn go" href="#prices">See prices</a>
+        <a class="btn wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+      </div>
+    </div>
+    <ul class="why rv">
+      <li><b>Branded stock</b>jackets, denim, sneakers and bags on the shelves</li>
+      <li><b>Winter ready</b>sherpa-lined jackets and warm layers</li>
+      <li><b>Across Nepal</b>delivery arranged on WhatsApp</li>
+      <li><b>Easy to find</b>below the Jyoti Bikash Bank sign</li>
+    </ul>
+  </section>
+
+  <section class="prices pad" id="prices">
+    <p class="eyebrow rv">Prices from the shop's posts</p>
+    <h2 class="rv">What does it cost?</h2>
+    <div class="js-only">
+      <div class="chips" id="chips"></div>
+      <div class="split">
+        <div id="list"></div>
+        <aside class="ticket">
+          <div class="ph"><img id="pic" src="/demos/royal-gurkha/img/panel-tees-608.webp" width="608" height="456" loading="lazy" decoding="async" alt="A Royal Gurkha product from the shop floor"></div>
+          <div class="in" aria-live="polite">
+            <h3 id="name"></h3>
+            <p class="src" id="src"></p>
+            <p class="f" id="price"></p>
+            <a class="btn go" id="ask" target="_blank" rel="noopener noreferrer">Ask about this on WhatsApp</a>
           </div>
-          <div class="visit__col">
-            <dl class="hours" data-tz="Asia/Kathmandu" data-assumed><dt>Every day</dt><dd>10:00 to 19:00</dd></dl>
-          </div>
-        </div>
-        <ul class="visit__rows">
-          <li><span>Delivery</span><span>Across Nepal, arranged on WhatsApp</span></li>
-          <li><span>Find the shop</span><span>Below the Jyoti Bikash Bank sign</span></li>
-        </ul>
+        </aside>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1; --pos: 50% 40%">
-        <img src="/demos/royal-gurkha/img/storefront-sign-1080.webp" srcset="/demos/royal-gurkha/img/storefront-sign-540.webp 540w, /demos/royal-gurkha/img/storefront-sign-1080.webp 1080w" sizes="(max-width: 1023px) 100vw, 588px" width="1080" height="1080" alt="Closer view of the Royal Gurkha signboard with the sign row of sportswear brands above the shop door" data-source="client" data-subject="signboard above the shop door" loading="lazy" decoding="async">
-      </figure>
+      <p class="src-note">Every price here comes from <b>one of the shop's own posts</b> — the tag shows where and when it was posted. Prices move, so ask on WhatsApp for today's before you set your heart on one.</p>
+    </div>
+    <div class="nomenu">
+      <h3>All prices from the posts</h3>
+      <p>Every row comes from one of the shop's own posts, tagged with where and when. Prices are historical, not today's — message the shop on WhatsApp to confirm current rates.</p>
+      <ul>
+        <li><b>Limited-piece top<small>Instagram, 14 Jan 2026</small></b><span>Rs 1,500</span></li>
+        <li><b>Terrex pant<small>Instagram, 28 Feb 2026</small></b><span>Rs 1,000</span></li>
+        <li><b>Jeans, offer price<small>Facebook reel, date not shown</small></b><span>Rs 2,050</span></li>
+        <li><b>ANTA track top<small>Fresh Drop · TikTok, 28 Dec 2026</small></b><span>Rs 9,999 MRP</span></li>
+        <li><b>New Year pants<small>TikTok, 30 Dec 2026</small></b><span>30–50% off</span></li>
+        <li><b>New Year sale<small>TikTok, 31 Dec 2026</small></b><span>35–50% off</span></li>
+      </ul>
+      <p style="margin-top:22px"><a class="wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></p>
     </div>
   </section>
 
-  <section class="section ground-surface" id="prices" aria-labelledby="prices-h">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div><h2 id="prices-h">Prices from the shop's posts</h2></div>
-        <div class="head-side">
-          <p>Each row gives the post and its date.</p>
-          <a class="link" href="#shop">See the shop</a>
-        </div>
+  <section class="ticker" aria-label="Royal Gurkha at a glance">
+    <div class="tick">
+      <span>Branded jackets</span><span>Jeans &amp; denim</span><span>Sneakers</span><span>Bags &amp; duffels</span><span>Sherpa-lined winter kit</span><span>Hoodies &amp; sweaters</span>
+      <span aria-hidden="true">Branded jackets</span><span aria-hidden="true">Jeans &amp; denim</span><span aria-hidden="true">Sneakers</span><span aria-hidden="true">Bags &amp; duffels</span><span aria-hidden="true">Sherpa-lined winter kit</span><span aria-hidden="true">Hoodies &amp; sweaters</span>
+      <span aria-hidden="true">Branded jackets</span><span aria-hidden="true">Jeans &amp; denim</span><span aria-hidden="true">Sneakers</span><span aria-hidden="true">Bags &amp; duffels</span><span aria-hidden="true">Sherpa-lined winter kit</span><span aria-hidden="true">Hoodies &amp; sweaters</span>
+    </div>
+    <div class="tick">
+      <span>Sahid Umesh Marg</span><span>Below Jyoti Bikash Bank</span><span>Delivery across Nepal</span><span>Order on WhatsApp</span>
+      <span aria-hidden="true">Sahid Umesh Marg</span><span aria-hidden="true">Below Jyoti Bikash Bank</span><span aria-hidden="true">Delivery across Nepal</span><span aria-hidden="true">Order on WhatsApp</span>
+      <span aria-hidden="true">Sahid Umesh Marg</span><span aria-hidden="true">Below Jyoti Bikash Bank</span><span aria-hidden="true">Delivery across Nepal</span><span aria-hidden="true">Order on WhatsApp</span>
+    </div>
+  </section>
+
+  <section class="trek" id="winter">
+    <div class="rv">
+      <p class="eyebrow">Sherpa-lined jackets</p>
+      <h2>Cold mornings in Dang?<br>Layer up properly.</h2>
+      <p>The olive hooded sherpa-lined jacket from the shop's page is the one people ask about — warm, chunky and ready for the fog. Message the shop and they'll send what's on the shelf today, with sizes and this week's prices.</p>
+      <div class="actions">
+        <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20saw%20the%20olive%20sherpa-lined%20hooded%20jacket%20on%20your%20page.%20Is%20it%20in%20stock%2C%20and%20what%20sizes%20do%20you%20have%3F" target="_blank" rel="noopener noreferrer">Ask about the sherpa jacket</a>
+        <a class="btn" href="#prices">See all prices</a>
       </div>
-      <div class="grid grid--top">
-        <div class="price-group price-group--a">
-          <p class="t-label">Prices in posts</p>
-          <ul class="rows">
-            <li><span class="rows__name">Limited-piece top<small>Instagram, 14 Jan 2026</small></span><span class="rows__value" data-assumed>Rs 1,500</span></li>
-            <li><span class="rows__name">Terrex pant<small>Instagram, 28 Feb 2026</small></span><span class="rows__value" data-assumed>Rs 1,000</span></li>
-            <li><span class="rows__name">Jeans, offer price<small>Facebook reel, date not shown</small></span><span class="rows__value" data-assumed>Rs 2,050</span></li>
-          </ul>
-        </div>
-        <div class="price-group price-group--b">
-          <p class="t-label">Marked and sale prices</p>
-          <ul class="rows">
-            <li><span class="rows__name">ANTA track top<small>Fresh Drop · TikTok, 28 Dec 2026</small></span><span class="rows__value" data-assumed>Rs 9,999 MRP</span></li>
-            <li><span class="rows__name">New Year pants<small>TikTok, 30 Dec 2026</small></span><span class="rows__value" data-assumed>30–50% off</span></li>
-            <li><span class="rows__name">New Year sale<small>TikTok, 31 Dec 2026</small></span><span class="rows__value" data-assumed>35–50% off</span></li>
-          </ul>
-          <figure class="pl-photo price-photo--small" style="--pl-r: 1">
-            <img src="/demos/royal-gurkha/img/boot-608.webp" srcset="/demos/royal-gurkha/img/boot-304.webp 304w, /demos/royal-gurkha/img/boot-608.webp 608w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 150px, 282px" width="608" height="608" alt="Brown lace-up ankle boot held up on the shop floor" data-source="client" data-subject="brown ankle boot" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <figure class="pl-photo pl-photo--end price-photo--tall" data-moment="picture-develops">
-          <img src="/demos/royal-gurkha/img/jacket-sherpa-1080.webp" srcset="/demos/royal-gurkha/img/jacket-sherpa-540.webp 540w, /demos/royal-gurkha/img/jacket-sherpa-1080.webp 1080w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 496px" width="1080" height="1350" alt="Olive hooded sherpa-lined jacket held open by the shop owner inside the store" data-source="client" data-subject="sherpa-lined jacket" crossorigin="anonymous" loading="lazy" decoding="async">
-        </figure>
+    </div>
+    <div class="arch rv">
+      <img src="/demos/royal-gurkha/img/jacket-sherpa-1080.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Olive hooded sherpa-lined jacket held open by the shop owner inside the store">
+    </div>
+  </section>
+
+  <section class="walk" id="inside">
+    <div class="stick">
+      <h2>Step inside</h2>
+      <div id="track">
+        <figure><div><img src="/demos/royal-gurkha/img/wall-shoes-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="A shop worker reaching for a sneaker on the shoe wall"></div><figcaption>Straight to the shoe wall</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-quilted-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Green quilted Royal Gurkha jacket held up over a stack of folded jeans"></div><figcaption>Quilted, over fresh denim</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-sweater-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Blue striped knit sweater worn in front of the shoe shelves"></div><figcaption>Knits for the cold</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-duffel-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Blue GEKYO duffel bag held up by its strap"></div><figcaption>Duffels by the strap</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-tracksuit-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Blue and white tracksuit worn beside the shelves"></div><figcaption>Matched tracksuits</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-anta-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Red zip jacket worn by a shop worker holding an ANTA box"></div><figcaption>The fresh ANTA drop</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-field-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Olive field jacket worn open at the counter"></div><figcaption>Olive field jackets</figcaption></figure>
+        <figure><div><img src="/demos/royal-gurkha/img/wall-hoodie-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Back of a brown hoodie with a large white logo across it"></div><figcaption>And hoodies at the back</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="shop" aria-labelledby="shop-h">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div><h2 id="shop-h">Inside the shop on Sahid Umesh Marg</h2></div>
-        <div class="head-side">
-          <p>Jackets, denim, sneakers and bags on the shelves.</p>
-          <a class="link" href="#prices">See prices</a>
-        </div>
+  <section class="gallery" id="gallery">
+    <div class="gal-head rv">
+      <div>
+        <p class="eyebrow">A look inside</p>
+        <h2>On the shelves</h2>
       </div>
-      <div class="wall">
-        <img src="/demos/royal-gurkha/img/wall-shoes-608.webp" srcset="/demos/royal-gurkha/img/wall-shoes-304.webp 304w, /demos/royal-gurkha/img/wall-shoes-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="A shop worker reaching for a sneaker on the shoe wall" data-source="client" data-subject="shoe wall" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-quilted-608.webp" srcset="/demos/royal-gurkha/img/wall-quilted-304.webp 304w, /demos/royal-gurkha/img/wall-quilted-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Green quilted Royal Gurkha jacket held up over a stack of folded jeans" data-source="client" data-subject="quilted jacket over folded jeans" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-sweater-608.webp" srcset="/demos/royal-gurkha/img/wall-sweater-304.webp 304w, /demos/royal-gurkha/img/wall-sweater-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Blue striped knit sweater worn in front of the shoe shelves" data-source="client" data-subject="striped knit sweater" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-duffel-608.webp" srcset="/demos/royal-gurkha/img/wall-duffel-304.webp 304w, /demos/royal-gurkha/img/wall-duffel-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Blue GEKYO duffel bag held up by its strap" data-source="client" data-subject="blue duffel bag" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-tracksuit-608.webp" srcset="/demos/royal-gurkha/img/wall-tracksuit-304.webp 304w, /demos/royal-gurkha/img/wall-tracksuit-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Blue and white tracksuit worn beside the shelves" data-source="client" data-subject="blue and white tracksuit" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-anta-608.webp" srcset="/demos/royal-gurkha/img/wall-anta-304.webp 304w, /demos/royal-gurkha/img/wall-anta-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Red zip jacket worn by a shop worker holding an ANTA box" data-source="client" data-subject="red zip jacket" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-field-608.webp" srcset="/demos/royal-gurkha/img/wall-field-304.webp 304w, /demos/royal-gurkha/img/wall-field-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Olive field jacket worn open at the counter" data-source="client" data-subject="olive field jacket" loading="lazy" decoding="async">
-        <img src="/demos/royal-gurkha/img/wall-hoodie-608.webp" srcset="/demos/royal-gurkha/img/wall-hoodie-304.webp 304w, /demos/royal-gurkha/img/wall-hoodie-608.webp 608w" sizes="(max-width: 1023px) 390px, 300px" width="608" height="608" alt="Back of a brown hoodie with a large white logo across it" data-source="client" data-subject="brown hoodie back" loading="lazy" decoding="async">
+      <p>Straight from the shop's own photos — jackets, bags, tees and footwear on the floor in Ghorahi. Tap any photo to see it larger.</p>
+    </div>
+    <div class="grid rv">
+      <a class="tile" href="/demos/royal-gurkha/img/panel-jackets-608.webp" data-zoom data-cap="A silver windbreaker worn on the shop floor.">
+        <img src="/demos/royal-gurkha/img/panel-jackets-608.webp" width="608" height="456" loading="lazy" decoding="async" alt="Silver windbreaker worn on the shop floor">
+        <span>Jackets</span>
+      </a>
+      <a class="tile" href="/demos/royal-gurkha/img/panel-bags-608.webp" data-zoom data-cap="A black crossbody bag worn at the hip.">
+        <img src="/demos/royal-gurkha/img/panel-bags-608.webp" width="608" height="456" loading="lazy" decoding="async" alt="Black crossbody bag worn at the hip">
+        <span>Bags</span>
+      </a>
+      <a class="tile" href="/demos/royal-gurkha/img/panel-tees-608.webp" data-zoom data-cap="A red Royal Gurkha logo tee held up.">
+        <img src="/demos/royal-gurkha/img/panel-tees-608.webp" width="608" height="456" loading="lazy" decoding="async" alt="Red Royal Gurkha logo tee held up">
+        <span>Tees</span>
+      </a>
+      <a class="tile" href="/demos/royal-gurkha/img/boot-608.webp" data-zoom data-cap="A brown lace-up ankle boot held up on the shop floor.">
+        <img src="/demos/royal-gurkha/img/boot-608.webp" width="608" height="608" loading="lazy" decoding="async" alt="Brown lace-up ankle boot held up on the shop floor">
+        <span>Footwear</span>
+      </a>
+    </div>
+    <div class="cta rv">
+      <p>Seen enough? Message the shop — sizes, stock and today's prices.</p>
+      <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="order pad" id="order">
+    <p class="eyebrow rv">Order direct</p>
+    <h2 class="rv">Sizes, stock, today's prices —<br>one message away.</h2>
+    <p class="lead rv">Message Royal Gurkha on WhatsApp and ask about anything on this page — what just came in, how it fits, and what it costs today.</p>
+    <div class="actions rv">
+      <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+      <a class="btn" href="tel:+9779808232113">+977 980 8232113</a>
+    </div>
+  </section>
+
+  <section class="visit pad" id="visit">
+    <div class="info rv">
+      <p class="eyebrow">Visit Royal Gurkha</p>
+      <h2>Come by</h2>
+      <p id="open" data-assumed>Every day, 10 am to 7 pm (to be confirmed)</p>
+      <p>Sahid Umesh Marg, Ghorahi-15, Dang<br>Below the Jyoti Bikash Bank sign</p>
+      <p>Delivery across Nepal, arranged on WhatsApp</p>
+      <div class="actions">
+        <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        <a class="btn" href="tel:+9779808232113">+977 980 8232113</a>
+        <a class="btn" href="https://www.openstreetmap.org/search?query=Sahid%20Umesh%20Marg%2C%20Ghorahi-15%2C%20Dang" target="_blank" rel="noopener noreferrer">Directions</a>
       </div>
     </div>
+
+    <form class="composer rv" id="bookform" action="https://wa.me/9779808232113" method="get" target="_blank">
+      <h3>Quick order</h3>
+      <p class="sub">Tell us what you're after — the shop replies on WhatsApp.</p>
+      <label for="bname">Your name</label>
+      <input id="bname" name="name" type="text" placeholder="e.g. Suman" maxlength="60" autocomplete="name">
+      <label for="bitem">What are you after?</label>
+      <input id="bitem" name="item" type="text" placeholder="e.g. sherpa-lined jacket, size L" maxlength="80" autocomplete="off">
+      <label for="bnotes">Anything else? (optional)</label>
+      <textarea id="bnotes" name="notes" rows="2" maxlength="240" placeholder="Colour, budget, a photo you saw on their page…"></textarea>
+      <button class="btn go" type="submit">Send on WhatsApp</button>
+      <p class="note">Opens WhatsApp with your message ready to send. Nothing is stored on this site. Prefer to talk? Call <a href="tel:+9779808232113">+977 980 8232113</a>.</p>
+      <noscript><p class="note">JavaScript is off — submitting opens WhatsApp directly, or use the WhatsApp us button above.</p></noscript>
+    </form>
   </section>
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Order on WhatsApp</h2><p class="t-lead">Message the shop to order, or ask about sizes and stock.</p></div>
-        <a class="btn btn--primary" href="https://wa.me/9779808232113">Order on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">ROYAL GURKHA</p>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <address class="footer__address">Sahid Umesh Marg<br>Ghorahi-15, Dang</address>
-          <p><a class="link" href="https://www.openstreetmap.org/search?query=Sahid%20Umesh%20Marg%2C%20Ghorahi-15%2C%20Dang">Get directions</a></p>
-        </div>
-        <div class="span-6 start-7 stack-4">
-          <h3>Opening hours</h3>
-          <dl class="hours" data-tz="Asia/Kathmandu" data-assumed><dt>Every day</dt><dd>10:00 to 19:00</dd></dl>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>© 2027 Royal Gurkha</span>
-        <details class="credits"><summary>Photographs from Royal Gurkha's Google Maps, Facebook, TikTok and Instagram</summary><p>Storefront, shop floor and clothing shared on the shop's own Google Maps listing, Facebook page, TikTok and Instagram.</p></details>
-      </div>
-    </div>
-  </div>
+<footer>
+  <img class="foot-bg" src="/demos/royal-gurkha/img/storefront-night-1440.webp" width="1440" height="1920" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <p class="f">Royal Gurkha</p>
+  <p>Branded Clothing Hub — Sahid Umesh Marg, Ghorahi-15, Dang</p>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#prices">Prices</a>
+    <a href="#inside">Inside</a>
+    <a href="#order">Order</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <p class="foot-links">
+    <a class="wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="tel:+9779808232113">Call</a>
+    <a href="https://www.openstreetmap.org/search?query=Sahid%20Umesh%20Marg%2C%20Ghorahi-15%2C%20Dang" target="_blank" rel="noopener noreferrer">Directions</a>
+  </p>
+  <p class="legal">© 2027 Royal Gurkha Branded Clothing Hub. Concept demonstration — hours and prices shown are from the shop's own posts and are to be confirmed.</p>
+  <p>Photographs from the shop's own Google Maps, Facebook, TikTok and Instagram. Website concept by SajiloWeb. Demonstration only.</p>
 </footer>
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="https://wa.me/9779808232113">Order on WhatsApp</a>
+
+<nav id="bar" aria-label="Quick contact">
+  <a class="btn" href="tel:+9779808232113">Call</a>
+  <a class="btn go wa" href="https://wa.me/9779808232113?text=Namaste%20Royal%20Gurkha!%20I%20found%20you%20online%20and%20would%20like%20to%20order.%20Could%20you%20help%20with%20sizes%2C%20stock%20and%20prices%3F" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
 </nav>
-<script type="module" src="/demos/royal-gurkha/assets/system.js"></script>
-<script type="module" src="/demos/royal-gurkha/assets/motion/motion.js"></script>
-<script type="module" src="/demos/royal-gurkha/assets/layout/layout.js"></script>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="dlg-in">
+    <div class="dlg-bar">
+      <p class="dlg-cap" id="dlgcap"></p>
+      <form method="dialog"><button aria-label="Close photo">Close</button></form>
+    </div>
+    <img id="dlgimg" src="/demos/royal-gurkha/img/panel-jackets-608.webp" alt="Silver windbreaker worn on the shop floor" width="608" height="456" loading="lazy" decoding="async">
+  </div>
+</dialog>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),el=(p,t,h)=>{const e=document.createElement(t);e.innerHTML=h;p.append(e);return e};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=v=>Math.min(1,Math.max(0,v)),prog=s=>{const d=s.offsetHeight-innerHeight;return d>0?clamp(-s.getBoundingClientRect().top/d):0};
+const WA='https://wa.me/9779808232113?text=';
+const wa=m=>WA+encodeURIComponent(m);
+const GENERAL='Namaste Royal Gurkha! I found you online and would like to order. Could you help with sizes, stock and prices?';
+
+/* Hero shop-window reveal: the window top sits just under the title */
+const fit=()=>$('.hero').style.setProperty('--top',Math.min($('.title').offsetTop+$('.title').offsetHeight+36,innerHeight*.7)+'px');
+fit();addEventListener('resize',fit);document.fonts.ready.then(fit);
+
+/* Price list: filter chips, list, ticket */
+const IMG='/demos/royal-gurkha/img/';
+const P=[
+['Limited-piece top','Instagram, 14 Jan 2026','Rs 1,500','top','panel-tees-608.webp',608,456],
+['Terrex pant','Instagram, 28 Feb 2026','Rs 1,000','pants','wall-tracksuit-608.webp',608,608],
+['Jeans, offer price','Facebook reel, date not shown','Rs 2,050','pants','wall-quilted-608.webp',608,608],
+['ANTA track top','Fresh Drop · TikTok, 28 Dec 2026','Rs 9,999 MRP','top','wall-anta-608.webp',608,608],
+['New Year pants','TikTok, 30 Dec 2026','30–50% off','sale','wall-tracksuit-608.webp',608,608],
+['New Year sale','TikTok, 31 Dec 2026','35–50% off','sale','panel-jackets-608.webp',608,456]
+];
+let cur=0;
+function show(){
+  const[n,src,price,,,w,h]=P[cur];
+  $('#name').textContent=n;
+  $('#src').textContent='Posted '+src+' — historical price, ask for today\'s';
+  const pic=$('#pic');
+  pic.src=IMG+P[cur][4];pic.alt=n+' — photo from the shop\'s page';pic.width=w;pic.height=h;
+  $('#price').textContent=price;
+  $('#ask').href=wa(`Namaste Royal Gurkha! I saw the ${n} (${price}, posted ${src}) on your page. Is it available, and what's the price today?`);
+  all('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur));
+}
+function list(f){
+  $('#list').innerHTML='';
+  P.forEach((t,i)=>{
+    if(f&&!t[3].includes(f))return;
+    const b=el($('#list'),'button',`${t[0]}<small>${t[2]}</small>`);
+    b.type='button';b.dataset.i=i;
+    b.onclick=()=>{cur=i;show();if(innerWidth<861)$('.ticket').scrollIntoView()};
+  });
+  cur=P.findIndex(t=>!f||t[3].includes(f));if(cur<0)cur=0;show();
+}
+[['','Everything'],['top','Tops & jackets'],['pants','Pants & denim'],['sale','Sale & offers']].forEach(([k,n],i)=>{
+  const b=el($('#chips'),'button',n);
+  b.type='button';b.setAttribute('aria-pressed',!i);
+  b.onclick=()=>{all('#chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));list(k)};
+});
+list('');
+
+/* Photo lightbox (gallery tiles) */
+const dlg=$('#lightbox'),dImg=$('#dlgimg'),dCap=$('#dlgcap');
+all('[data-zoom]').forEach(a=>a.addEventListener('click',e=>{
+  if(!dlg.showModal)return;
+  e.preventDefault();
+  const im=a.querySelector('img');
+  dImg.src=a.getAttribute('href');
+  dImg.alt=a.dataset.alt||(im?im.alt:'');
+  dImg.width=im?im.width:608;dImg.height=im?im.height:608;
+  dCap.textContent=a.dataset.cap||'';
+  dCap.hidden=!dCap.textContent;
+  dlg.showModal();
+}));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* Order composer → WhatsApp */
+const form=$('#bookform');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=form.elements;
+  const name=f['name'].value.trim().slice(0,60),item=f['item'].value.trim().slice(0,80),notes=f['notes'].value.trim().slice(0,240);
+  const parts=['Namaste Royal Gurkha!'];
+  if(name)parts.push(`My name is ${name}.`);
+  parts.push(item?`I'm after: ${item}.`:'Could you show me what\'s new on your shelves?');
+  if(notes)parts.push(`Note: ${notes.replace(/[.\s]+$/,'')}.`);
+  parts.push('Could you send me what you have and today\'s prices? Thank you!');
+  const url=wa(parts.join(' '));
+  const w=window.open(url,'_blank','noopener');
+  if(w)w.opener=null;else location.href=url;
+});
+
+/* Opening status in Nepal time (hours are assumed — to be confirmed by the shop) */
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kathmandu'})),h=now.getHours();
+$('#open').textContent=h>=10&&h<19?'Open now in Ghorahi — every day, 10 am to 7 pm':'Closed now in Ghorahi — opens at 10 am';
+
+/* Scroll dance: hero window, walk-through, ticker, sticky header */
+let p=0,q=0,t=0;
+const rows=all('.tick'),track=$('#track'),hero=$('.hero'),walk=$('.walk'),ticker=$('.ticker'),head=$('header');
+function loop(){
+  if(!still){
+    p+=(prog(hero)-p)*.1;
+    q+=(prog(walk)-q)*.1;
+    hero.style.setProperty('--p',clamp(p*1.3).toFixed(4));
+    track.style.transform=`translateX(${-q*Math.max(0,track.scrollWidth-innerWidth)}px)`;
+    const r=ticker.getBoundingClientRect(),target=clamp((innerHeight-r.top)/(innerHeight+r.height))*2-1;
+    t+=(target-t)*.12;
+    const amp=Math.min(innerWidth*.1,120);
+    rows.forEach((row,i)=>row.style.transform=`translateX(${(t*amp*(i?-1:1)).toFixed(1)}px)`);
+  }
+  head.classList.toggle('solid',hero.getBoundingClientRect().bottom<70);
+  requestAnimationFrame(loop);
+}
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+all('.rv').forEach(e=>io.observe(e));
+
+/* Mark script-ready last: if anything above throws, the page stays in its static, readable fallback state.
+   The scroll loop starts only after the class is set, so it measures the choreographed layout, not the fallback one. */
+document.documentElement.classList.add('js');
+loop();
+})();
+</script>
 </body>
 </html>

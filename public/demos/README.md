@@ -24,7 +24,7 @@ which copies the current source demos from the parent directory.
 
 **Asset paths:** demos are served at `/demos/<slug>` (Next.js strips the trailing
 slash), so any local `href`/`src` in their `index.html` must be root-absolute —
-e.g. `/demos/royal-gurkha/assets/system.css`, not `assets/system.css`. Relative
+e.g. `/demos/royal-gurkha/img/boot-608.webp`, not `img/boot-608.webp`. Relative
 paths resolve against `/demos/` and 404, leaving an unstyled HTML page.
 
 | Folder | Source | Shown at |
